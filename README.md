@@ -12,6 +12,7 @@ Each component lives in `components/<name>/` as plain HTML + CSS with its own as
 |---|---|---|---|---|
 | Chrome | Application shell: header, spine (side navigation), footer and the tablet/mobile action bar. Page content goes in `.wk-main`. | desktop (≥1024px), tablet (600–1023px), mobile (<600px) | [chrome](https://www.figma.com/design/cwDbpijHWUOSJv8f4PFC7E/LR-VisionApp-Component-Library?node-id=219-14312) | [Preview](https://jarekniciejewski.github.io/Wolters-Kluwer-UI-elements/components/chrome/) |
 | Promo card | Card with an image, metadata line, title, description and a primary button. Image and metadata are optional. | 1 Column (default), 2 Column (`.wk-promo-card--2col`), 3 Column (`.wk-promo-card--3col`); desktop (≥1024px), tablet and mobile always use 1 Column | [Promo card](https://www.figma.com/design/cwDbpijHWUOSJv8f4PFC7E/LR-VisionApp-Component-Library?node-id=8440-95671) | [Preview](https://jarekniciejewski.github.io/Wolters-Kluwer-UI-elements/components/promo-card/) |
+| News card | Card with a heading and a list of news items (metadata, linked title, snippet). Shows 3 items (6 in 3 column) with a Show more / Show less toggle. | 1 column (default), 2 column (`.wk-news-card--2col`), 3 column (`.wk-news-card--3col`, items in two columns); expanded (`.is-expanded`); tablet and mobile always use 1 column | [card/news](https://www.figma.com/design/cwDbpijHWUOSJv8f4PFC7E/LR-VisionApp-Component-Library?node-id=8437-142120) | [Preview](https://jarekniciejewski.github.io/Wolters-Kluwer-UI-elements/components/news-card/) |
 
 ## Usage
 
@@ -19,9 +20,10 @@ Each component lives in `components/<name>/` as plain HTML + CSS with its own as
 2. Copy the markup from the component's `index.html`.
 3. Icons and logos are the original SVGs exported from Figma, in `components/<name>/assets/`.
 
-Variants switch automatically with CSS media queries; no JavaScript is required.
+Variants switch automatically with CSS media queries. Only the News card needs a script (`news-card.js`) for its Show more / Show less toggle.
 
 ## Notes
 
 - **Chrome › avatars:** the user and organisation avatars are data, so the demo shows initials. Put an `<img src="…" alt="">` inside `.wk-avatar--user` / `.wk-avatar--business` to show a photo or logo.
 - **Promo card › image:** the demo uses the rocket illustration from the Figma file (`assets/promo-image.jpg`). Swap in your own image; it is cropped to fill (1.91 : 1 when stacked).
+- **News card › tooltip:** the Figma component has a `tooltip` setting that is off by default; it is not built yet.

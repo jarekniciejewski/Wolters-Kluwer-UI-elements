@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News card – Wolters Kluwer UI elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="news-card.css">
+  <style>
+    body { margin: 0; background: #ffffff; font-family: "Fira Sans", system-ui, sans-serif; color: #353535; }
+    .demo { max-width: 1352px; margin: 0 auto; padding: 32px 16px 64px; }
+    .demo h1 { margin: 0 0 4px; font-size: 24px; line-height: 30px; font-weight: 500; }
+    .demo > p { margin: 0 0 32px; font-size: 14px; color: #757575; }
+    .demo .demo-label { margin: 48px 0 16px; font-size: 16px; font-weight: 500; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; }
+    .grid > .wk-news-card--2col { grid-column: span 2; }
+    .grid > .wk-news-card--3col { grid-column: span 3; }
+    @media (max-width: 1023px) {
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .grid > .wk-news-card--2col, .grid > .wk-news-card--3col { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+<main class="demo">
+  <h1>News card</h1>
+  <p>Use “Show more” to expand a card. Resize the window to see the desktop (≥1024px), tablet (600–1023px) and mobile (&lt;600px) variants.</p>
+
+  <p class="demo-label">columns = 3 column</p>
+  <div class="grid">
+  <section class="wk-news-card wk-news-card--3col" aria-labelledby="latest-news">
+    <header class="wk-news-card__header">
+      <h2 class="wk-news-card__heading" id="latest-news">Latest news</h2>
+    </header>
+    <ul class="wk-news-card__list">
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  12:00 | Yesterday</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  12:00 | Yesterday</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  14:00 | 4 days ago</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  14:00 | 4 days ago</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+    </ul>
+    <footer class="wk-news-card__footer">
+      <button class="wk-news-card__toggle" type="button" aria-expanded="false">
+        <span class="wk-news-card__toggle-label">Show more</span>
+        <img class="wk-icon-down" src="assets/chevron-down.svg" width="16" height="16" alt="">
+        <img class="wk-icon-up" src="assets/chevron-up.svg" width="16" height="16" alt="">
+      </button>
+    </footer>
+  </section>
+  </div>
+
+  <p class="demo-label">columns = 2 column, next to 1 column</p>
+  <div class="grid">
+  <section class="wk-news-card wk-news-card--2col" aria-labelledby="industry-updates">
+    <header class="wk-news-card__header">
+      <h2 class="wk-news-card__heading" id="industry-updates">Industry updates</h2>
+    </header>
+    <ul class="wk-news-card__list">
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  12:00 | Yesterday</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  12:00 | Yesterday</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  14:00 | 4 days ago</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  14:00 | 4 days ago</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+    </ul>
+    <footer class="wk-news-card__footer">
+      <button class="wk-news-card__toggle" type="button" aria-expanded="false">
+        <span class="wk-news-card__toggle-label">Show more</span>
+        <img class="wk-icon-down" src="assets/chevron-down.svg" width="16" height="16" alt="">
+        <img class="wk-icon-up" src="assets/chevron-up.svg" width="16" height="16" alt="">
+      </button>
+    </footer>
+  </section>
+  <section class="wk-news-card" aria-labelledby="placeholder-title">
+    <header class="wk-news-card__header">
+      <h2 class="wk-news-card__heading" id="placeholder-title">Placeholder title</h2>
+    </header>
+    <ul class="wk-news-card__list">
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  12:00 | Yesterday</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  12:00 | Yesterday</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  14:00 | 4 days ago</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  14:00 | 4 days ago</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+      <li class="wk-news-card__item">
+        <p class="wk-news-card__meta">Category  |  18:30 | 01-03-2023</p>
+        <h3 class="wk-news-card__title"><a href="#">This is the news title</a></h3>
+        <p class="wk-news-card__snippet">This is the news description Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </li>
+    </ul>
+    <footer class="wk-news-card__footer">
+      <button class="wk-news-card__toggle" type="button" aria-expanded="false">
+        <span class="wk-news-card__toggle-label">Show more</span>
+        <img class="wk-icon-down" src="assets/chevron-down.svg" width="16" height="16" alt="">
+        <img class="wk-icon-up" src="assets/chevron-up.svg" width="16" height="16" alt="">
+      </button>
+    </footer>
+  </section>
+  </div>
+</main>
+<script src="news-card.js"></script>
+</body>
+</html>
