@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chrome – Wolters Kluwer UI elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="chrome.css">
+  <style>
+    body { margin: 0; }
+    .demo-content { padding: 32px; }
+    .demo-content h1 { margin: 0 0 8px; font-size: 24px; font-weight: 500; }
+    .demo-content p { margin: 0; color: var(--wk-color-text-muted); }
+  </style>
+</head>
+<body>
+<div class="wk-chrome">
+
+  <!-- Header -->
+  <header class="wk-header">
+    <div class="wk-header__left">
+      <a class="wk-header__wheel" href="#" aria-label="Wolters Kluwer home">
+        <img class="wk-logo--medium" src="assets/logo-wheel-medium.svg" width="26" height="26" alt="">
+        <img class="wk-logo--small" src="assets/logo-wheel-small.svg" width="24" height="24" alt="">
+      </a>
+      <p class="wk-header__product">Product X</p>
+    </div>
+
+    <div class="wk-header__right">
+      <nav class="wk-header__links" aria-label="Utilities">
+        <a class="wk-header__link" href="#">
+          <img src="assets/folder-stack.svg" width="16" height="16" alt="">My Workspace
+        </a>
+        <a class="wk-header__link" href="#">
+          <img src="assets/question.svg" width="16" height="16" alt="">Support
+        </a>
+      </nav>
+
+      <button class="wk-icon-btn wk-header__more" type="button" aria-label="More options">
+        <img src="assets/more.svg" width="16" height="16" alt="">
+      </button>
+
+      <button class="wk-fishbowl" type="button" aria-label="Account: Jan Berends Wolters, UXpert Studios">
+        <span class="wk-fishbowl__text">
+          <span class="wk-fishbowl__name">Jan Berends Wolters</span>
+          <span class="wk-fishbowl__org">UXpert Studios</span>
+        </span>
+        <span class="wk-fishbowl__avatars">
+          <!-- Pass the user's / organisation's image with <img src="…" alt=""> inside each avatar -->
+          <span class="wk-avatar wk-avatar--user">JB</span>
+          <span class="wk-avatar wk-avatar--business">UX</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Spine -->
+  <nav class="wk-spine" aria-label="Main">
+    <ul class="wk-spine__items">
+      <li><a class="wk-spine__item" href="#" aria-label="Home"><img src="assets/home.svg" width="24" height="24" alt=""></a></li>
+      <li><a class="wk-spine__item" href="#" aria-label="Search"><img src="assets/search.svg" width="24" height="24" alt=""></a></li>
+      <li><a class="wk-spine__item" href="#" aria-label="AI assistant"><img src="assets/ai-generate.svg" width="24" height="24" alt=""></a></li>
+      <li><a class="wk-spine__item" href="#" aria-label="Library"><img src="assets/book.svg" width="24" height="24" alt=""></a></li>
+    </ul>
+    <div class="wk-spine__footer">
+      <button class="wk-spine__toggle" type="button" aria-label="Expand navigation" aria-expanded="false">
+        <img src="assets/chevron-double-right.svg" width="16" height="16" alt="">
+      </button>
+    </div>
+    <!-- tablet / mobile -->
+    <button class="wk-spine__menu" type="button" aria-expanded="false">
+      <img src="assets/menu.svg" width="24" height="24" alt="">Menu
+    </button>
+  </nav>
+
+  <!-- Page content goes here -->
+  <main class="wk-main">
+    <div class="demo-content">
+      <h1>Page content</h1>
+      <p>Resize the window to see the desktop (≥1024px), tablet (600–1023px) and mobile (&lt;600px) variants.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="wk-footer">
+    <ul class="wk-footer__links">
+      <li><a href="#">Disclaimer</a></li>
+      <li><a href="#">Privacy statement</a></li>
+      <li><a href="#">Terms &amp; conditions</a></li>
+    </ul>
+    <div class="wk-footer__socials">
+      <a class="wk-footer__social" href="#" aria-label="LinkedIn"><img src="assets/linkedin.svg" width="16" height="16" alt=""></a>
+      <a class="wk-footer__social" href="#" aria-label="X (Twitter)"><img src="assets/twitter.svg" width="16" height="16" alt=""></a>
+    </div>
+    <hr class="wk-footer__divider">
+    <p class="wk-footer__copyright">© 2023 Wolters Kluwer N.V. and/or its affiliates. All rights reserved.</p>
+  </footer>
+
+  <!-- Action bar (tablet / mobile) -->
+  <div class="wk-action-bar" role="toolbar" aria-label="Page actions">
+    <button class="wk-icon-btn" type="button" aria-label="Filters, 9 active">
+      <img src="assets/sliders.svg" width="16" height="16" alt="">
+      <span class="wk-badge" aria-hidden="true">9</span>
+    </button>
+    <div class="wk-action-bar__actions">
+      <button class="wk-icon-btn" type="button" aria-label="Favourite"><img src="assets/star.svg" width="16" height="16" alt=""></button>
+      <button class="wk-icon-btn" type="button" aria-label="Notify me"><img src="assets/alarm-on.svg" width="16" height="16" alt=""></button>
+      <button class="wk-icon-btn" type="button" aria-label="Download"><img src="assets/download-line.svg" width="16" height="16" alt=""></button>
+      <button class="wk-icon-btn" type="button" aria-label="Print"><img src="assets/print.svg" width="16" height="16" alt=""></button>
+      <button class="wk-icon-btn" type="button" aria-label="Save to folder" data-tablet-only><img src="assets/folder.svg" width="16" height="16" alt=""></button>
+      <button class="wk-icon-btn" type="button" aria-label="Highlights &amp; notes" data-tablet-only><img src="assets/highlight.svg" width="16" height="16" alt=""></button>
+      <button class="wk-icon-btn" type="button" aria-label="AI assistant"><img src="assets/ai-generate-gradient.svg" width="16" height="16" alt=""></button>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
