@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wolters Kluwer – UI elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Fira Sans", system-ui, sans-serif; color: #353535; background: #ffffff; }
+    header { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 16px; border-bottom: 1px solid #dadada; }
+    header h1 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 500; }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 16px; }
+    h2 { margin: 0 0 16px; font-size: 24px; font-weight: 500; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    a.card { display: block; padding: 20px; border: 1px solid #dadada; color: inherit; text-decoration: none; }
+    a.card:hover { background: #f6f6f6; }
+    a.card:focus-visible { outline: 2px solid #007ac3; outline-offset: -2px; }
+    .card strong { display: block; font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+    .card span { font-size: 14px; line-height: 18px; color: #757575; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="components/chrome/assets/logo-wheel-medium.svg" width="26" height="26" alt="">
+    <h1>Wolters Kluwer – UI elements</h1>
+  </header>
+  <main>
+    <h2>Components</h2>
+    <ul>
+      <li>
+        <a class="card" href="components/chrome/">
+          <strong>Chrome</strong>
+          <span>App shell: header, spine, footer and action bar. Desktop, tablet and mobile variants.</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

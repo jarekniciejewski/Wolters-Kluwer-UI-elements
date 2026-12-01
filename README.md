@@ -1,13 +1,15 @@
 # Wolters Kluwer – UI elements
 
 Component list for the project, built from the **LR VisionApp Component Library** in Figma.
+**Live previews:** https://jarekniciejewski.github.io/Wolters-Kluwer-UI-elements/
+
 Each component lives in `components/<name>/` as plain HTML + CSS with its own assets, so it can be dropped into any stack.
 
 ## Components
 
 | Component | Description | Variants | Figma | Demo |
 |---|---|---|---|---|
-| Chrome | Application shell: header, spine (side navigation), footer and the tablet/mobile action bar. Page content goes in `.wk-main`. | desktop (≥1024px), tablet (600–1023px), mobile (<600px) | [chrome](https://www.figma.com/design/cwDbpijHWUOSJv8f4PFC7E/LR-VisionApp-Component-Library?node-id=219-14312) | [`components/chrome/index.html`](components/chrome/index.html) |
+| Chrome | Application shell: header, spine (side navigation), footer and the tablet/mobile action bar. Page content goes in `.wk-main`. | desktop (≥1024px), tablet (600–1023px), mobile (<600px) | [chrome](https://www.figma.com/design/cwDbpijHWUOSJv8f4PFC7E/LR-VisionApp-Component-Library?node-id=219-14312) | [Preview](https://jarekniciejewski.github.io/Wolters-Kluwer-UI-elements/components/chrome/) |
 
 ## Usage
 
