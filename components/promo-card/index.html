@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promo card – Wolters Kluwer UI elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="promo-card.css">
+  <style>
+    body { margin: 0; background: #ffffff; font-family: "Fira Sans", system-ui, sans-serif; color: #353535; }
+    .demo { max-width: 1352px; margin: 0 auto; padding: 32px 16px 64px; }
+    .demo h1 { margin: 0 0 4px; font-size: 24px; line-height: 30px; font-weight: 500; }
+    .demo > p { margin: 0 0 32px; font-size: 14px; color: #757575; }
+    .demo h2 { margin: 48px 0 16px; font-size: 16px; font-weight: 500; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; }
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+    @media (max-width: 1023px) {
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .span-2, .span-3 { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+<main class="demo">
+  <h1>Promo card</h1>
+  <p>Resize the window to see the desktop (≥1024px), tablet (600–1023px) and mobile (&lt;600px) variants.</p>
+
+  <h2>Column = 3 Column</h2>
+  <div class="grid">
+    <article class="wk-promo-card wk-promo-card--3col span-3">
+      <figure class="wk-promo-card__media"><img src="assets/promo-image.jpg" alt=""></figure>
+      <div class="wk-promo-card__body">
+        <div class="wk-promo-card__text">
+          <div class="wk-promo-card__header">
+            <p class="wk-promo-card__meta">Category | 07 October 2022</p>
+            <h3 class="wk-promo-card__title">Lorem ipsum dolor sit amet, consectetur</h3>
+          </div>
+          <p class="wk-promo-card__description">Lorem ipsum dolor sit amet, consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div class="wk-promo-card__actions">
+          <a class="wk-promo-card__button" href="#">Label</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Column = 2 Column, next to 1 Column</h2>
+  <div class="grid">
+    <article class="wk-promo-card wk-promo-card--2col span-2">
+      <figure class="wk-promo-card__media"><img src="assets/promo-image.jpg" alt=""></figure>
+      <div class="wk-promo-card__body">
+        <div class="wk-promo-card__text">
+          <div class="wk-promo-card__header">
+            <p class="wk-promo-card__meta">Category | 07 October 2022</p>
+            <h3 class="wk-promo-card__title">Lorem ipsum dolor sit amet, consectetur</h3>
+          </div>
+          <p class="wk-promo-card__description">Lorem ipsum dolor sit amet, consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div class="wk-promo-card__actions">
+          <a class="wk-promo-card__button" href="#">Label</a>
+        </div>
+      </div>
+    </article>
+    <article class="wk-promo-card">
+      <figure class="wk-promo-card__media"><img src="assets/promo-image.jpg" alt=""></figure>
+      <div class="wk-promo-card__body">
+        <div class="wk-promo-card__text">
+          <div class="wk-promo-card__header">
+            <p class="wk-promo-card__meta">Category | 07 October 2022</p>
+            <h3 class="wk-promo-card__title">Lorem ipsum dolor sit amet, consectetur</h3>
+          </div>
+          <p class="wk-promo-card__description">Lorem ipsum dolor sit amet, consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div class="wk-promo-card__actions">
+          <a class="wk-promo-card__button" href="#">Label</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Column = 1 Column, with Image and Metadata turned off</h2>
+  <div class="grid">
+    <article class="wk-promo-card">
+      <figure class="wk-promo-card__media"><img src="assets/promo-image.jpg" alt=""></figure>
+      <div class="wk-promo-card__body">
+        <div class="wk-promo-card__text">
+          <div class="wk-promo-card__header">
+            <p class="wk-promo-card__meta">Category | 07 October 2022</p>
+            <h3 class="wk-promo-card__title">Lorem ipsum dolor sit amet, consectetur</h3>
+          </div>
+          <p class="wk-promo-card__description">Lorem ipsum dolor sit amet, consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div class="wk-promo-card__actions">
+          <a class="wk-promo-card__button" href="#">Label</a>
+        </div>
+      </div>
+    </article>
+    <article class="wk-promo-card">
+      <div class="wk-promo-card__body">
+        <div class="wk-promo-card__text">
+          <div class="wk-promo-card__header">
+            <p class="wk-promo-card__meta">Category | 07 October 2022</p>
+            <h3 class="wk-promo-card__title">Without image</h3>
+          </div>
+          <p class="wk-promo-card__description">Lorem ipsum dolor sit amet, consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div class="wk-promo-card__actions">
+          <a class="wk-promo-card__button" href="#">Label</a>
+        </div>
+      </div>
+    </article>
+    <article class="wk-promo-card">
+      <figure class="wk-promo-card__media"><img src="assets/promo-image.jpg" alt=""></figure>
+      <div class="wk-promo-card__body">
+        <div class="wk-promo-card__text">
+          <div class="wk-promo-card__header">
+            <h3 class="wk-promo-card__title">Without metadata</h3>
+          </div>
+          <p class="wk-promo-card__description">Lorem ipsum dolor sit amet, consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div class="wk-promo-card__actions">
+          <a class="wk-promo-card__button" href="#">Label</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

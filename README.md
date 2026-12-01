@@ -11,6 +11,7 @@ Each component lives in `components/<name>/` as plain HTML + CSS with its own as
 | Component | Description | Variants | Figma | Demo |
 |---|---|---|---|---|
 | Chrome | Application shell: header, spine (side navigation), footer and the tablet/mobile action bar. Page content goes in `.wk-main`. | desktop (≥1024px), tablet (600–1023px), mobile (<600px) | [chrome](https://www.figma.com/design/cwDbpijHWUOSJv8f4PFC7E/LR-VisionApp-Component-Library?node-id=219-14312) | [Preview](https://jarekniciejewski.github.io/Wolters-Kluwer-UI-elements/components/chrome/) |
+| Promo card | Card with an image, metadata line, title, description and a primary button. Image and metadata are optional. | 1 Column (default), 2 Column (`.wk-promo-card--2col`), 3 Column (`.wk-promo-card--3col`); desktop (≥1024px), tablet and mobile always use 1 Column | [Promo card](https://www.figma.com/design/cwDbpijHWUOSJv8f4PFC7E/LR-VisionApp-Component-Library?node-id=8440-95671) | [Preview](https://jarekniciejewski.github.io/Wolters-Kluwer-UI-elements/components/promo-card/) |
 
 ## Usage
 
@@ -23,3 +24,4 @@ Variants switch automatically with CSS media queries; no JavaScript is required.
 ## Notes
 
 - **Chrome › avatars:** the user and organisation avatars are data, so the demo shows initials. Put an `<img src="…" alt="">` inside `.wk-avatar--user` / `.wk-avatar--business` to show a photo or logo.
+- **Promo card › image:** the demo uses the rocket illustration from the Figma file (`assets/promo-image.jpg`). Swap in your own image; it is cropped to fill (1.91 : 1 when stacked).
