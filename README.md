@@ -1,6 +1,7 @@
 # Wolters Kluwer – UI elements
 
 Component list for the project, built from the **LR VisionApp Component Library** in Figma.
+
 **Live previews:** https://jarekniciejewski.github.io/Wolters-Kluwer-UI-elements/
 
 Each component lives in `components/<name>/` as plain HTML + CSS with its own assets, so it can be dropped into any stack.
