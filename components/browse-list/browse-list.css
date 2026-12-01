@@ -1,0 +1,165 @@
+/*
+ * Browse list
+ * Source: Figma "LR VisionApp Component Library" › Browse › browse-list (node 406:28973)
+ *         row: browse-row (state × indent, with optional parts)
+ *
+ * List options:   Show Header (default on), Show all link (default off: .wk-browse-row--show-all)
+ * Row options:    chevron prefix, publication icon, description, favorite star, chevron suffix
+ * Row indent:     Yes (default, 8px side padding) / No (.wk-browse-list--flush)
+ * Row states:     default, hover, active (aria-current="page"), focus (keyboard),
+ *                 disabled (.is-disabled), loading (.is-loading)
+ */
+
+.wk-browse-list {
+  --wk-browse-text: #232323;
+  --wk-browse-muted: #757575;
+  --wk-browse-border: #dadada;
+  --wk-browse-hover: #003d61;
+  --wk-browse-active: #005b92;
+  --wk-browse-active-bg: #f2f8fc;
+  --wk-browse-focus: #000000;
+
+  box-sizing: border-box;
+  background: #ffffff;
+  font-family: "Fira Sans", system-ui, sans-serif;
+  color: var(--wk-browse-text);
+  min-width: 0;
+}
+.wk-browse-list *,
+.wk-browse-list *::before,
+.wk-browse-list *::after { box-sizing: border-box; }
+
+/* ---------- Header ---------- */
+.wk-browse-list__header {
+  margin: 0;
+  padding: 0 0 8px 8px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 500;
+  color: var(--wk-browse-text);
+}
+
+.wk-browse-list__items { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Row ---------- */
+.wk-browse-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 8px 3px; /* Figma draws the 1px border inside the 52px row */
+  background: #ffffff;
+  border-bottom: 1px solid var(--wk-browse-border);
+}
+.wk-browse-list--flush .wk-browse-row { gap: 3px; padding: 4px 0 3px; }
+
+/* chevron prefix / chevron suffix / favorite star: 44px icon buttons with a 16px glyph */
+.wk-browse-row__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.wk-browse-row__icon img { display: block; width: 16px; height: 16px; }
+/* the suffix slot (.wk-browse-row__suffix) is always there, with or without a chevron */
+
+/* publication icon */
+.wk-browse-row__logo { flex: none; display: flex; padding-right: 8px; }
+.wk-browse-row__logo img { display: block; width: 24px; height: 24px; }
+
+.wk-browse-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 0;
+}
+.wk-browse-row__link {
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--wk-browse-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+/* the whole row is clickable */
+.wk-browse-row__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.wk-browse-row__description {
+  margin: 0;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--wk-browse-muted);
+}
+
+/* favorite star sits above the row link so it stays its own button */
+.wk-browse-row__favourite {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------- Show all link ---------- */
+.wk-browse-row--show-all .wk-browse-row__link { font-weight: 500; color: var(--wk-browse-active); }
+
+/* ---------- States ---------- */
+.wk-browse-row:hover .wk-browse-row__link {
+  color: var(--wk-browse-hover);
+  text-decoration: underline;
+}
+
+.wk-browse-row:has(.wk-browse-row__link[aria-current]),
+.wk-browse-row.is-active { background: var(--wk-browse-active-bg); }
+.wk-browse-row__link[aria-current],
+.wk-browse-row.is-active .wk-browse-row__link {
+  color: var(--wk-browse-active);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.wk-browse-row__link:focus-visible { outline: none; }
+.wk-browse-row__link:focus-visible::after {
+  outline: 2px solid var(--wk-browse-focus);
+  outline-offset: 0;
+  z-index: 2;
+}
+.wk-browse-row__favourite:focus-visible { outline: 2px solid var(--wk-browse-focus); outline-offset: -2px; }
+
+.wk-browse-row.is-disabled { pointer-events: none; }
+.wk-browse-row.is-disabled .wk-browse-row__link,
+.wk-browse-row.is-disabled .wk-browse-row__description,
+.wk-browse-row.is-disabled .wk-browse-row__logo { opacity: 0.5; text-decoration: none; }
+.wk-browse-row.is-disabled .wk-browse-row__icon { opacity: 0.35; }
+
+/* loading: skeleton bars instead of content */
+.wk-browse-row__skeleton {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+.wk-browse-row__skeleton-lines { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.wk-skeleton {
+  display: block;
+  height: 16px;
+  background: linear-gradient(90deg, #ededed 3%, #dadada 55%, #ededed 100%);
+  background-size: 200% 100%;
+  animation: wk-skeleton 1.4s ease-in-out infinite;
+}
+.wk-skeleton--square { width: 24px; height: 24px; flex: none; }
+.wk-skeleton--line { width: min(240px, 100%); }
+.wk-skeleton--short { width: min(160px, 70%); }
+.wk-browse-row__icon .wk-skeleton { width: 16px; height: 16px; }
+@keyframes wk-skeleton { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .wk-skeleton { animation: none; } }

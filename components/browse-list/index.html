@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse list – Wolters Kluwer UI elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="browse-list.css">
+  <style>
+    body { margin: 0; background: #ffffff; font-family: "Fira Sans", system-ui, sans-serif; color: #353535; }
+    .demo { max-width: 1352px; margin: 0 auto; padding: 32px 16px 64px; }
+    .demo h1 { margin: 0 0 4px; font-size: 24px; line-height: 30px; font-weight: 500; }
+    .demo > p { margin: 0 0 32px; font-size: 14px; color: #757575; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 48px 40px; align-items: start; }
+    .demo-label { margin: 0 0 12px; font-size: 14px; color: #757575; }
+  </style>
+</head>
+<body>
+<main class="demo">
+  <h1>Browse list</h1>
+  <p>Rows are links; hover, keyboard focus and the current page each have their own style.</p>
+  <div class="grid">
+    <div>
+      <p class="demo-label">Default (as in Figma)</p>
+<section class="wk-browse-list">
+  <h2 class="wk-browse-list__header">Header</h2>
+  <ul class="wk-browse-list__items">
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"></span>
+    </li>
+  </ul>
+</section>
+    </div>
+    <div>
+      <p class="demo-label">Chevron suffix + Show all link</p>
+<section class="wk-browse-list">
+  <h2 class="wk-browse-list__header">Practice areas</h2>
+  <ul class="wk-browse-list__items">
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Tax law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Corporate law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Employment law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Insurance law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Health law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row wk-browse-row--show-all">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">See all 1234 results</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+  </ul>
+</section>
+    </div>
+    <div>
+      <p class="demo-label">Publication icon, description and favourite star</p>
+<section class="wk-browse-list">
+  <h2 class="wk-browse-list__header">Publications</h2>
+  <ul class="wk-browse-list__items">
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__logo"><img src="assets/logo-wheel-small.svg" width="24" height="24" alt=""></span>
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Tax Journal</a>
+        <p class="wk-browse-row__description">Monthly, since 1998</p>
+      </span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Add Tax Journal to favourites"><img src="assets/star.svg" width="16" height="16" alt=""></button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__logo"><img src="assets/logo-wheel-small.svg" width="24" height="24" alt=""></span>
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Company Law Review</a>
+        <p class="wk-browse-row__description">Quarterly</p>
+      </span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Add Company Law Review to favourites"><img src="assets/star.svg" width="16" height="16" alt=""></button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__logo"><img src="assets/logo-wheel-small.svg" width="24" height="24" alt=""></span>
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Employment Weekly</a>
+        <p class="wk-browse-row__description">Weekly</p>
+      </span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Add Employment Weekly to favourites"><img src="assets/star.svg" width="16" height="16" alt=""></button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+  </ul>
+</section>
+    </div>
+    <div>
+      <p class="demo-label">States</p>
+<section class="wk-browse-list">
+  <h2 class="wk-browse-list__header">States</h2>
+  <ul class="wk-browse-list__items">
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Default</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#" aria-current="page">Active (current page)</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row is-disabled">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#" aria-disabled="true" tabindex="-1">Disabled</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row is-loading" aria-busy="true">
+      <span class="wk-browse-row__skeleton">
+        <span class="wk-skeleton wk-skeleton--square"></span>
+        <span class="wk-browse-row__skeleton-lines">
+          <span class="wk-skeleton wk-skeleton--line"></span>
+          <span class="wk-skeleton wk-skeleton--short"></span>
+        </span>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix"><span class="wk-skeleton"></span></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__icon" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Chevron prefix</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+  </ul>
+</section>
+    </div>
+    <div>
+      <p class="demo-label">Indent = No</p>
+<section class="wk-browse-list wk-browse-list--flush">
+  <h2 class="wk-browse-list__header">Indent = No</h2>
+  <ul class="wk-browse-list__items">
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Browse item</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+    </li>
+  </ul>
+</section>
+    </div>
+  </div>
+</main>
+<script>
+  // demo only: toggle the favourite star
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.wk-browse-row__favourite');
+    if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  });
+</script>
+</body>
+</html>
