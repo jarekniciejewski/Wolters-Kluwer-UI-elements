@@ -14,13 +14,13 @@
     .demo h1 { margin: 0 0 4px; font-size: 24px; line-height: 30px; font-weight: 500; }
     .demo > p { margin: 0 0 32px; font-size: 14px; color: #757575; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 48px 40px; align-items: start; }
-    .demo-label { margin: 0 0 12px; font-size: 14px; color: #757575; }
+    .demo .demo-label { margin: 0 0 12px; font-size: 14px; color: #757575; }
   </style>
 </head>
 <body>
 <main class="demo">
   <h1>Browse list</h1>
-  <p>Rows are links; hover, keyboard focus and the current page each have their own style.</p>
+  <p>Rows are links; hover, keyboard focus and the current page each have their own style. Hover a row to see its favourite star, and click the star to toggle it.</p>
   <div class="grid">
     <div>
       <p class="demo-label">Default (as in Figma)</p>
@@ -67,45 +67,86 @@
 </section>
     </div>
     <div>
-      <p class="demo-label">Chevron suffix + Show all link</p>
+      <p class="demo-label">Favourite star states</p>
 <section class="wk-browse-list">
-  <h2 class="wk-browse-list__header">Practice areas</h2>
+  <h2 class="wk-browse-list__header">Favourite states</h2>
   <ul class="wk-browse-list__items">
     <li class="wk-browse-row">
       <span class="wk-browse-row__text">
-        <a class="wk-browse-row__link" href="#">Tax law</a>
+        <a class="wk-browse-row__link" href="#">Default (hover to see the star)</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Favourite: Default (hover to see the star)">
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__text">
-        <a class="wk-browse-row__link" href="#">Corporate law</a>
+        <a class="wk-browse-row__link" href="#">Favourite</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="true" aria-label="Favourite: Favourite">
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__text">
-        <a class="wk-browse-row__link" href="#">Employment law</a>
+        <a class="wk-browse-row__link" href="#" aria-current="page">Active, favourite</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="true" aria-label="Favourite: Active, favourite">
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__text">
-        <a class="wk-browse-row__link" href="#">Insurance law</a>
+        <a class="wk-browse-row__link" href="#">Star disabled</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Favourite: Star disabled" disabled>
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__text">
-        <a class="wk-browse-row__link" href="#">Health law</a>
+        <a class="wk-browse-row__link" href="#">Star disabled, favourite</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="true" aria-label="Favourite: Star disabled, favourite" disabled>
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
-    <li class="wk-browse-row wk-browse-row--show-all">
+    <li class="wk-browse-row is-disabled">
       <span class="wk-browse-row__text">
-        <a class="wk-browse-row__link" href="#">See all 1234 results</a>
+        <a class="wk-browse-row__link" href="#" aria-disabled="true" tabindex="-1">Row disabled, favourite</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="true" aria-label="Favourite: Row disabled, favourite">
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
+    </li>
+    <li class="wk-browse-row is-loading" aria-busy="true">
+      <span class="wk-browse-row__skeleton">
+        <span class="wk-skeleton wk-skeleton--square"></span>
+        <span class="wk-browse-row__skeleton-lines">
+          <span class="wk-skeleton wk-skeleton--line"></span>
+          <span class="wk-skeleton wk-skeleton--short"></span>
+        </span>
+      </span>
+      <span class="wk-browse-row__icon"><span class="wk-skeleton"></span></span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix"><span class="wk-skeleton"></span></span>
     </li>
   </ul>
 </section>
@@ -121,8 +162,12 @@
         <a class="wk-browse-row__link" href="#">Tax Journal</a>
         <p class="wk-browse-row__description">Monthly, since 1998</p>
       </span>
-      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Add Tax Journal to favourites"><img src="assets/star.svg" width="16" height="16" alt=""></button>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="true" aria-label="Favourite: Tax Journal">
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__logo"><img src="assets/logo-wheel-small.svg" width="24" height="24" alt=""></span>
@@ -130,8 +175,12 @@
         <a class="wk-browse-row__link" href="#">Company Law Review</a>
         <p class="wk-browse-row__description">Quarterly</p>
       </span>
-      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Add Company Law Review to favourites"><img src="assets/star.svg" width="16" height="16" alt=""></button>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Favourite: Company Law Review">
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__logo"><img src="assets/logo-wheel-small.svg" width="24" height="24" alt=""></span>
@@ -139,14 +188,62 @@
         <a class="wk-browse-row__link" href="#">Employment Weekly</a>
         <p class="wk-browse-row__description">Weekly</p>
       </span>
-      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Add Employment Weekly to favourites"><img src="assets/star.svg" width="16" height="16" alt=""></button>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <button class="wk-browse-row__icon wk-browse-row__favourite" type="button" aria-pressed="false" aria-label="Favourite: Employment Weekly">
+        <svg class="wk-star wk-star--outline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6ZM16.9 19.8L12 16.3L7.1 19.8L9 14.1L5 11.2H10L12 5.1L14 11.2H19L15 14.1L16.9 19.8Z" fill-rule="evenodd"/></svg>
+        <svg class="wk-star wk-star--filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 9.6H15.2L12 0L8.8 9.6H0L7.1 14.7L4 24L12 18.3L20 24L16.9 14.7L24 9.6Z"/></svg>
+        <span class="wk-tooltip" aria-hidden="true"><span class="wk-tooltip__off">Mark as favourite</span><span class="wk-tooltip__on">Unmark as favourite</span></span>
+      </button>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
   </ul>
 </section>
     </div>
     <div>
-      <p class="demo-label">States</p>
+      <p class="demo-label">Chevron suffix + Show all link</p>
+<section class="wk-browse-list">
+  <h2 class="wk-browse-list__header">Practice areas</h2>
+  <ul class="wk-browse-list__items">
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Tax law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Corporate law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Employment law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Insurance law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
+    </li>
+    <li class="wk-browse-row">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">Health law</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
+    </li>
+    <li class="wk-browse-row wk-browse-row--show-all">
+      <span class="wk-browse-row__text">
+        <a class="wk-browse-row__link" href="#">See all 1234 results</a>
+      </span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
+    </li>
+  </ul>
+</section>
+    </div>
+    <div>
+      <p class="demo-label">Row states</p>
 <section class="wk-browse-list">
   <h2 class="wk-browse-list__header">States</h2>
   <ul class="wk-browse-list__items">
@@ -154,19 +251,19 @@
       <span class="wk-browse-row__text">
         <a class="wk-browse-row__link" href="#">Default</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__text">
         <a class="wk-browse-row__link" href="#" aria-current="page">Active (current page)</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row is-disabled">
       <span class="wk-browse-row__text">
         <a class="wk-browse-row__link" href="#" aria-disabled="true" tabindex="-1">Disabled</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row is-loading" aria-busy="true">
       <span class="wk-browse-row__skeleton">
@@ -179,11 +276,11 @@
       <span class="wk-browse-row__icon wk-browse-row__suffix"><span class="wk-skeleton"></span></span>
     </li>
     <li class="wk-browse-row">
-      <span class="wk-browse-row__icon" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
       <span class="wk-browse-row__text">
         <a class="wk-browse-row__link" href="#">Chevron prefix</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
   </ul>
 </section>
@@ -197,31 +294,25 @@
       <span class="wk-browse-row__text">
         <a class="wk-browse-row__link" href="#">Browse item</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__text">
         <a class="wk-browse-row__link" href="#">Browse item</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
     <li class="wk-browse-row">
       <span class="wk-browse-row__text">
         <a class="wk-browse-row__link" href="#">Browse item</a>
       </span>
-      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><img src="assets/chevron-right.svg" width="16" height="16" alt=""></span>
+      <span class="wk-browse-row__icon wk-browse-row__suffix" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 2.4L18.6 12L8.6 21.6L7.4 20.5L16.3 12L7.4 3.6L8.5 2.4Z" fill-rule="evenodd"/></svg></span>
     </li>
   </ul>
 </section>
     </div>
   </div>
 </main>
-<script>
-  // demo only: toggle the favourite star
-  document.addEventListener('click', e => {
-    const b = e.target.closest('.wk-browse-row__favourite');
-    if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-  });
-</script>
+<script src="browse-list.js"></script>
 </body>
 </html>

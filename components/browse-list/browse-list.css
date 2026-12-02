@@ -8,6 +8,14 @@
  * Row indent:     Yes (default, 8px side padding) / No (.wk-browse-list--flush)
  * Row states:     default, hover, active (aria-current="page"), focus (keyboard),
  *                 disabled (.is-disabled), loading (.is-loading)
+ *
+ * Favourite star: button-favourite + browse-row-favorites (node 8380:201633)
+ *   selected = no  → outline star, only shown while the row is hovered or the star has focus
+ *                    (always shown on touch screens, which have no hover)
+ *   selected = yes → filled orange star, always shown          (aria-pressed="true")
+ *   hover          → light blue background and a tooltip: "Mark / Unmark as favourite"
+ *   focus          → 2px black border
+ *   disabled       → 35% opacity, star always shown, filled star turns dark   (disabled attribute)
  */
 
 .wk-browse-list {
@@ -18,6 +26,9 @@
   --wk-browse-active: #005b92;
   --wk-browse-active-bg: #f2f8fc;
   --wk-browse-focus: #000000;
+  --wk-browse-favourite: #ea8f00;
+  --wk-browse-icon-hover-bg: #e6f2f9;
+  --wk-browse-tooltip-bg: #232323;
 
   box-sizing: border-box;
   background: #ffffff;
@@ -46,13 +57,14 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  --wk-browse-gap: 8px;
+  gap: var(--wk-browse-gap);
   min-height: 52px;
   padding: 4px 8px 3px; /* Figma draws the 1px border inside the 52px row */
   background: #ffffff;
   border-bottom: 1px solid var(--wk-browse-border);
 }
-.wk-browse-list--flush .wk-browse-row { gap: 3px; padding: 4px 0 3px; }
+.wk-browse-list--flush .wk-browse-row { --wk-browse-gap: 3px; padding: 4px 0 3px; }
 
 /* chevron prefix / chevron suffix / favorite star: 44px icon buttons with a 16px glyph */
 .wk-browse-row__icon {
@@ -62,7 +74,9 @@
   display: grid;
   place-items: center;
 }
-.wk-browse-row__icon img { display: block; width: 16px; height: 16px; }
+.wk-browse-row__icon { color: var(--wk-browse-text); }
+.wk-browse-row__icon img,
+.wk-browse-row__icon svg { display: block; width: 16px; height: 16px; fill: currentColor; }
 /* the suffix slot (.wk-browse-row__suffix) is always there, with or without a chevron */
 
 /* publication icon */
@@ -98,15 +112,94 @@
   color: var(--wk-browse-muted);
 }
 
-/* favorite star sits above the row link so it stays its own button */
+/* ---------- Favourite star (button-favourite) ---------- */
+/* sits above the row link so it stays its own button */
 .wk-browse-row__favourite {
   position: relative;
   z-index: 1;
   border: 0;
   background: transparent;
   padding: 0;
+  font: inherit;
   cursor: pointer;
+  overflow: visible;
 }
+.wk-browse-row__favourite .wk-star--filled { display: none; }
+
+/* selected = no: hidden until the row is hovered or the star is focused */
+.wk-browse-row__favourite[aria-pressed="false"]:not(:disabled) {
+  width: 0;
+  opacity: 0;
+  margin-left: calc(-1 * var(--wk-browse-gap)); /* also removes the row gap */
+}
+.wk-browse-row:hover .wk-browse-row__favourite[aria-pressed="false"],
+.wk-browse-row__favourite[aria-pressed="false"]:focus-visible {
+  width: 44px;
+  opacity: 1;
+  margin-left: 0;
+}
+@media (hover: none) {
+  .wk-browse-row__favourite[aria-pressed="false"]:not(:disabled) { width: 44px; opacity: 1; margin-left: 0; }
+}
+
+/* selected = yes: filled orange star */
+.wk-browse-row__favourite[aria-pressed="true"] { color: var(--wk-browse-favourite); }
+.wk-browse-row__favourite[aria-pressed="true"] .wk-star--filled { display: block; }
+.wk-browse-row__favourite[aria-pressed="true"] .wk-star--outline { display: none; }
+
+/* hover: light blue background; a selected star shows its outline to preview "unmark" */
+.wk-browse-row__favourite:hover:not(:disabled) { background: var(--wk-browse-icon-hover-bg); }
+.wk-browse-row__favourite[aria-pressed="true"]:hover:not(:disabled) .wk-star--filled { display: none; }
+.wk-browse-row__favourite[aria-pressed="true"]:hover:not(:disabled) .wk-star--outline { display: block; }
+
+/* focus: 2px black border inside the button */
+.wk-browse-row__favourite:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--wk-browse-focus);
+}
+
+/* disabled */
+.wk-browse-row__favourite:disabled { cursor: default; opacity: 0.35; }
+.wk-browse-row__favourite:disabled[aria-pressed="true"],
+.wk-browse-row.is-disabled .wk-browse-row__favourite[aria-pressed="true"] { color: var(--wk-browse-text); }
+/* in a disabled row, an unselected star is not shown at all */
+.wk-browse-row.is-disabled .wk-browse-row__favourite[aria-pressed="false"] { display: none; }
+
+/* tooltip (Tooltip / Type=Indicator, Position=Top) */
+.wk-tooltip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 4px 8px;
+  background: var(--wk-browse-tooltip-bg);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease, visibility 0.12s;
+}
+.wk-tooltip::after { /* 8 × 4px arrow */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 4px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--wk-browse-tooltip-bg);
+}
+.wk-tooltip__on { display: none; }
+.wk-browse-row__favourite[aria-pressed="true"] .wk-tooltip__on { display: inline; }
+.wk-browse-row__favourite[aria-pressed="true"] .wk-tooltip__off { display: none; }
+.wk-browse-row__favourite:hover:not(:disabled) .wk-tooltip,
+.wk-browse-row__favourite:focus-visible .wk-tooltip { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .wk-tooltip { transition: none; } }
 
 /* ---------- Show all link ---------- */
 .wk-browse-row--show-all .wk-browse-row__link { font-weight: 500; color: var(--wk-browse-active); }
@@ -119,6 +212,8 @@
 
 .wk-browse-row:has(.wk-browse-row__link[aria-current]),
 .wk-browse-row.is-active { background: var(--wk-browse-active-bg); }
+.wk-browse-row:has(.wk-browse-row__link[aria-current]) .wk-browse-row__icon:not(.wk-browse-row__favourite),
+.wk-browse-row.is-active .wk-browse-row__icon:not(.wk-browse-row__favourite) { color: var(--wk-browse-active); }
 .wk-browse-row__link[aria-current],
 .wk-browse-row.is-active .wk-browse-row__link {
   color: var(--wk-browse-active);
@@ -132,13 +227,13 @@
   outline-offset: 0;
   z-index: 2;
 }
-.wk-browse-row__favourite:focus-visible { outline: 2px solid var(--wk-browse-focus); outline-offset: -2px; }
 
 .wk-browse-row.is-disabled { pointer-events: none; }
 .wk-browse-row.is-disabled .wk-browse-row__link,
 .wk-browse-row.is-disabled .wk-browse-row__description,
 .wk-browse-row.is-disabled .wk-browse-row__logo { opacity: 0.5; text-decoration: none; }
 .wk-browse-row.is-disabled .wk-browse-row__icon { opacity: 0.35; }
+.wk-browse-row.is-disabled .wk-browse-row__favourite { pointer-events: none; }
 
 /* loading: skeleton bars instead of content */
 .wk-browse-row__skeleton {

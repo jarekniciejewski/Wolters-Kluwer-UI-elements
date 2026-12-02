@@ -21,11 +21,11 @@ Each component lives in `components/<name>/` as plain HTML + CSS with its own as
 2. Copy the markup from the component's `index.html`.
 3. Icons and logos are the original SVGs exported from Figma, in `components/<name>/assets/`.
 
-Variants switch automatically with CSS media queries. Only the News card needs a script (`news-card.js`) for its Show more / Show less toggle.
+Variants switch automatically with CSS media queries. Two components need a small script: the News card (`news-card.js`, Show more / Show less) and the Browse list (`browse-list.js`, favourite star).
 
 ## Notes
 
 - **Chrome › avatars:** the user and organisation avatars are data, so the demo shows initials. Put an `<img src="…" alt="">` inside `.wk-avatar--user` / `.wk-avatar--business` to show a photo or logo.
 - **Promo card › image:** the demo uses the rocket illustration from the Figma file (`assets/promo-image.jpg`). Swap in your own image; it is cropped to fill (1.91 : 1 when stacked).
 - **News card › tooltip:** the Figma component has a `tooltip` setting that is off by default; it is not built yet.
-- **Browse list › favourite star:** the button toggles `aria-pressed`; the Figma file has no filled "selected" star style yet, so it looks the same when selected.
+- **Browse list › favourite star:** states from `button-favourite` / `browse-row-favorites` in Figma. An unselected star only appears while the row is hovered or the star has keyboard focus (always on touch screens); a selected star (`aria-pressed="true"`) is filled orange. Hover shows a "Mark / Unmark as favourite" tooltip. `browse-list.js` toggles the star and fires a `wk-favourite-change` event so you can save the choice.
