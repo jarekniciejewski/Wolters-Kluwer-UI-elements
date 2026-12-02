@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filters – Wolters Kluwer UI elements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="filters.css">
+<link rel="stylesheet" href="filter-panel.css">
+<style>
+  /* VOICE work: a component library preview page
+     IDEA the Figma component sheet, made live
+     PICTURE the filter sets themselves, side by side as a sidebar would hold them
+     COLOUR white ground, #353535 ink, the library's blue #005b92 only where the component uses it
+     TYPE Fira Sans throughout (library face)
+     LAYOUT title, option toggles, a wrapping row of 220px sets; node states grid below; stacks to one column on a phone */
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; min-width: 0; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #fff; color: #353535; font: 16px/1.5 "Fira Sans", system-ui, sans-serif; overflow-x: clip; }
+  .band { padding-block: 32px; padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); max-width: 1440px; }
+  .band + .band { border-top: 1px solid #dadada; }
+  h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -.01em; }
+  h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; font-weight: 500; }
+  .lede, .sub { margin: 0; color: #757575; max-width: 68ch; }
+  .sub { font-size: 14px; line-height: 20px; margin-bottom: 24px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 24px 0 0; padding: 12px 16px; background: #f6f6f6; border: 1px solid #dadada; }
+  .opts legend { float: left; margin-right: 8px; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .opt { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; cursor: pointer; }
+  .opt .wk-checkbox:focus-visible { outline: 2px solid #000; }
+  .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 32px; align-items: start; }
+  .demo { display: flex; flex-direction: column; gap: 12px; }
+  .cap { margin: 0; font-size: 13px; line-height: 16px; color: #757575; }
+  .cap b { display: block; color: #353535; font-weight: 500; font-size: 14px; line-height: 18px; }
+  .readout { margin: 0; font-size: 13px; line-height: 18px; color: #757575; min-height: 18px; overflow-wrap: anywhere; }
+  .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px 32px; }
+  .state { width: 220px; max-width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .state .cap { padding-top: 6px; border-top: 1px solid #ededed; }
+  .note { margin: 24px 0 0; font-size: 13px; color: #757575; }
+  .devices { display: inline-flex; margin-bottom: 24px; box-shadow: inset 0 0 0 1px #005b92; }
+  .devices button { font: 400 14px/18px "Fira Sans", system-ui, sans-serif; color: #005b92; background: none; border: 0; padding: 7px 16px; cursor: pointer; }
+  .devices button:hover { background: #e6f2f9; }
+  .devices button[aria-pressed="true"] { background: #005b92; color: #fff; }
+  .devices button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  .demo-h { margin: 0 0 12px; font-size: 16px; line-height: 20px; font-weight: 500; }
+  .frame-wrap { overflow-x: auto; margin-bottom: 40px; }
+  .frame { position: relative; display: flex; height: 720px; width: 100%; min-width: 1024px; border: 1px solid #dadada; overflow: hidden; background: #fff; }
+  .frame[data-dev="tablet"] { width: 600px; min-width: 600px; }
+  .frame[data-dev="mobile"] { width: 320px; min-width: 320px; }
+  .mock { flex: 1; min-width: 0; overflow-y: auto; padding: 24px 32px; }
+  .frame[data-dev="mobile"] .mock { padding: 16px; }
+  .mock__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; justify-content: space-between; }
+  .mock__count { margin: 0; font-size: 16px; line-height: 24px; }
+  .mock__count b { font-weight: 500; }
+  .mock__filters { display: inline-flex; align-items: center; gap: 8px; background: #fff; }
+  .mock__applied { margin: 4px 0 0; min-height: 20px; font-size: 13px; line-height: 20px; color: #757575; }
+  .results { list-style: none; margin: 16px 0 0; padding: 0; }
+  .results li { padding: 16px 0; border-top: 1px solid #ededed; }
+  .results a, .mock h4 { color: #005b92; font-size: 16px; line-height: 22px; font-weight: 500; text-decoration: none; }
+  .results a:hover { text-decoration: underline; }
+  .results span, .mock article > span { display: block; margin-top: 4px; font-size: 13px; line-height: 18px; color: #757575; }
+  .results p, .mock article p { margin: 6px 0 0; font-size: 14px; line-height: 20px; max-width: 68ch; }
+  .mock article { margin-top: 24px; }
+  .mock h4 { margin: 0; color: #353535; font-size: 24px; line-height: 30px; }
+  .mock article p { margin-top: 14px; font-size: 16px; line-height: 24px; }
+  @media (max-width: 600px) { .sets { grid-template-columns: minmax(0, 1fr); } .sets .wk-fset { width: 100%; } }
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>Basic filters</h1>
+  <p class="lede">Filter set and filter node from the LR VisionApp component library, built with the same tokens as the Chrome preview. Every set below works: tick options, open levels, search within a filter, collapse a set.</p>
+  <fieldset class="opts" id="opts">
+    <legend>Header options</legend>
+    <label class="opt"><input type="checkbox" class="wk-checkbox" id="opt-search" checked> Search within</label>
+    <label class="opt"><input type="checkbox" class="wk-checkbox" id="opt-info"> Info icon</label>
+    <label class="opt"><input type="checkbox" class="wk-checkbox" id="opt-counter" checked> Filters counter</label>
+  </fieldset>
+</section>
+
+<section class="band">
+  <h2>Filter set</h2>
+  <p class="sub">One variant per column, as they would sit in a 220px filter panel. Option names and counts are sample content.</p>
+  <div class="sets" id="sets"></div>
+</section>
+
+<section class="band" id="panel">
+  <h2>Filter panel</h2>
+  <p class="sub">The full panel as it sits on a page. On desktop the search panel is a split pane you can collapse or drag wider, and the related-documents panel's header sticks once you scroll. On tablet and mobile both open as a drawer from the Filters button.</p>
+  <div class="devices" role="group" aria-label="Device">
+    <button type="button" data-dev="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" data-dev="tablet" aria-pressed="false">Tablet</button>
+    <button type="button" data-dev="mobile" aria-pressed="false">Mobile</button>
+  </div>
+
+  <h3 class="demo-h">Search result page</h3>
+  <div class="frame-wrap"><div class="frame" id="frame-search">
+    <div id="panel-search"></div>
+    <main class="mock">
+      <div class="mock__bar">
+        <p class="mock__count"><b id="search-count">1,284</b> results for “dismissal”</p>
+        <button type="button" class="wk-ghost-btn mock__filters" data-open>Filters<span class="wk-fset__badge" hidden></span></button>
+      </div>
+      <p class="mock__applied" aria-live="polite"></p>
+      <ol class="results">
+        <li><a href="#panel">Supreme Court clarifies the burden of proof in dismissal for urgent cause</a><span>Case law, Supreme Court, 14 March 2025</span><p>The employer must show that the reason was communicated immediately and that no less drastic measure was reasonable…</p></li>
+        <li><a href="#panel">Dismissal law after the 2026 amendments: a practical overview</a><span>Commentary, Employment law, 2 October 2026</span><p>What changed for the cumulation ground, transition compensation and the role of the subdistrict court…</p></li>
+        <li><a href="#panel">Template: settlement agreement for termination by mutual consent</a><span>Forms and templates, updated 18 June 2026</span><p>Clauses on notice, final pay, non-compete and the employee's right to withdraw within fourteen days…</p></li>
+        <li><a href="#panel">Court of Appeal: sickness during the notice period does not block dismissal</a><span>Case law, Court of Appeal, 9 January 2026</span><p>The court held that the prohibition on termination during illness does not apply where notice was given before…</p></li>
+        <li><a href="#panel">Practice note: dismissing an employee for poor performance</a><span>Practice notes, Employment law, 21 May 2026</span><p>Documenting the improvement plan, the employer's duty to train and how courts weigh the file…</p></li>
+        <li><a href="#panel">Collective redundancy: notification duties towards the works council</a><span>Articles, Employment law, 30 August 2026</span><p>When twenty or more employees are affected within three months, the employer has to notify…</p></li>
+      </ol>
+    </main>
+  </div></div>
+
+  <h3 class="demo-h">Related documents</h3>
+  <div class="frame-wrap"><div class="frame frame--related" id="frame-related">
+    <main class="mock mock--doc">
+      <div class="mock__bar">
+        <p class="mock__count"><b id="related-count">48</b> related documents</p>
+        <button type="button" class="wk-ghost-btn mock__filters" data-open>Filters<span class="wk-fset__badge" hidden></span></button>
+      </div>
+      <p class="mock__applied" aria-live="polite"></p>
+      <article>
+        <h4>Dismissal for urgent cause: the employer's burden of proof</h4>
+        <span>Commentary, Employment law, last updated 2 October 2026</span>
+        <p>An employer who dismisses for urgent cause must give the reason immediately and must be able to prove it. The courts look at the nature and seriousness of the conduct, the employee's length of service and the consequences of the dismissal for the employee.</p>
+        <p>Where the employer cannot prove the urgent cause, the dismissal is voidable and the employee may claim reinstatement or fair compensation. The documents in the panel beside this text are linked to this commentary by citation.</p>
+        <p>This sample page shows the panel next to a document; the text is placeholder content.</p>
+      </article>
+    </main>
+    <div id="panel-related"></div>
+  </div></div>
+</section>
+
+<section class="band">
+  <h2>Filter node states</h2>
+  <p class="sub">Each state of the single node, forced so they can be compared. Hover tints the label area; focus puts a 2px black ring on the control.</p>
+  <div class="states" id="states"></div>
+  <p class="note">Not built: the "Article range" and "Additional content" booleans (hidden in every Figma variant) and State10, which duplicates Default.</p>
+</section>
+
+<script src="filters.js"></script>
+<script src="filter-panel.js"></script>
+<script>
+{
+  const L = (label, count, extra) => Object.assign({ label, count }, extra || {});
+  const demos = [
+    { cap: "Single level", note: "Flat list, first 5 options, then Show all.", cfg: () => ({ title: "Document type", type: "single", info: "The kind of source a result comes from.", items: [
+      L("Case law", 3920, { checked: true }), L("Legislation", 1284), L("Commentary", 862), L("Articles", 611, { checked: true }), L("Practice notes", 348),
+      L("Forms and templates", 205), L("Books", 172), L("News", 96), L("Parliamentary papers", 58), L("Guidance", 41), L("Checklists", 23), L("Podcasts", 9), L("Webinars", 4)] }) },
+    { cap: "Multi level", note: "Open a level with the chevron. Ticking a parent ticks every child; a partly ticked branch shows the dash.", cfg: () => ({ title: "Area of law", type: "multi", expanded: ["tax"], items: [
+      L("Tax law", 2140, { id: "tax", children: [L("Corporate income tax", 812, { checked: true }), L("VAT", 655), L("Wage tax", 431), L("Transfer pricing", 242, { disabled: true })] }),
+      L("Employment law", 1388, { children: [L("Dismissal", 520), L("Collective agreements", 402), L("Working conditions", 466)] }),
+      L("Corporate law", 990, { children: [L("Governance", 410, { children: [L("Board liability", 190), L("Shareholder rights", 220)] }), L("Mergers and acquisitions", 580)] }),
+      L("Privacy law", 744, { children: [L("GDPR", 610), L("Cookies and tracking", 134)] }),
+      L("Insolvency law", 402, { children: [L("Bankruptcy", 288), L("Restructuring", 114)] }),
+      L("Environmental law", 315, { children: [L("Permits", 201), L("Emissions", 114)] })] }) },
+    { cap: "Stacked filter", note: "The chevron drills into a level; the blue rows step back up.", cfg: () => ({ title: "Jurisdiction", type: "stacked", items: [
+      L("European Union", 2810, { children: [
+        L("Netherlands", 1920, { children: [L("Supreme Court", 402), L("Courts of appeal", 688), L("District courts", 830)] }),
+        L("Belgium", 512, { children: [L("Court of Cassation", 140), L("Courts of appeal", 372)] }),
+        L("Germany", 241), L("France", 137)] }),
+      L("United Kingdom", 644, { children: [L("England and Wales", 520), L("Scotland", 124)] }),
+      L("United States", 388, { children: [L("Federal", 260), L("State", 128)] }),
+      L("International", 212)] }) },
+    { cap: "Single level, radio", note: "Radio nodes for one choice only.", cfg: () => ({ title: "Publication date", type: "radio", search: false, items: [
+      L("Any time", null, { checked: true }), L("Past week", 48), L("Past month", 236), L("Past year", 2290), L("Older than a year", 6730)] }) },
+    { cap: "Collapsed", note: "Header only. The chevron reopens it.", cfg: () => ({ title: "Language", type: "single", collapsed: true, items: [
+      L("Dutch", 5210), L("English", 2944), L("French", 318), L("German", 140)] }) },
+  ];
+
+  const setsEl = document.getElementById("sets");
+  const sets = demos.map(d => {
+    const wrap = document.createElement("div");
+    wrap.className = "demo";
+    wrap.innerHTML = `<p class="cap"><b>${d.cap}</b>${d.note}</p><div></div><p class="readout" aria-live="polite"></p>`;
+    setsEl.appendChild(wrap);
+    const el = wrap.children[1], out = wrap.children[2];
+    const fs = new WKFilterSet(el, Object.assign(d.cfg(), opts()));
+    const show = () => { const s = fs.cfg.items.flatMap(function f(n) { return n.children ? n.children.flatMap(f) : [n]; }).filter(n => n.checked).map(n => n.label); out.textContent = s.length ? "Selected: " + s.join(", ") : "Nothing selected"; };
+    el.addEventListener("wk-filter-change", show); show();
+    return { fs, d };
+  });
+
+  const loading = document.createElement("div");
+  loading.className = "demo";
+  loading.innerHTML = `<p class="cap"><b>Loading</b>Skeleton while options load.</p>
+    <div class="wk-fset" aria-busy="true" aria-label="Loading filter">
+      <span class="wk-skel" style="width:147px;height:14px;margin-block:1px"></span>
+      <div class="wk-fset__nodes">${'<div class="wk-fnode wk-fnode--loading"><span class="wk-skel"></span><span class="wk-skel"></span></div>'.repeat(5)}</div>
+      <span class="wk-skel" style="width:137px;height:28px"></span>
+      <span class="wk-skel" style="width:126px;height:14px"></span>
+    </div>`;
+  setsEl.appendChild(loading);
+
+  function opts() {
+    return { search: document.getElementById("opt-search").checked, counter: document.getElementById("opt-counter").checked, showInfo: document.getElementById("opt-info").checked };
+  }
+  // apply header booleans; the radio set keeps search off as in its config
+  const applyOpts = () => {
+    const o = opts();
+    sets.forEach(({ fs, d }) => {
+      const base = d.cfg();
+      fs.set({ search: base.search === false ? false : o.search, counter: o.counter, info: o.showInfo ? (base.info || "What this filter narrows down.") : null });
+    });
+  };
+  document.getElementById("opts").addEventListener("change", applyOpts);
+  applyOpts();
+
+  const N = (label, count, extra) => Object.assign({ id: "s" + Math.random().toString(36).slice(2, 7), label, count }, extra || {});
+  const states = [
+    ["Default", N("Filter option", 100), {}],
+    ["Hover", N("Filter option", 100), { hover: true }],
+    ["Focus", N("Filter option", 100), { focus: true }],
+    ["Active", N("Filter option", 100, { checked: true }), {}],
+    ["Active Child", N("Filter option", 100, { children: [N("a", 1, { checked: true }), N("b", 1)] }), { chevron: "none" }],
+    ["Disabled", N("Filter option", 100, { disabled: true }), {}],
+    ["Disabled Checked", N("Filter option", 100, { disabled: true, checked: true }), {}],
+    ["Disabled HalfChecked", N("Filter option", 100, { disabled: true, children: [N("a", 1, { checked: true, disabled: true }), N("b", 1, { disabled: true })] }), { chevron: "none" }],
+    ["With chevron", N("Filter option", 100, { children: [N("a", 1)] }), { chevron: "none" }],
+    ["Radio", N("Filter option", 100, { checked: true }), { radio: true }],
+    ["Without tag counter", N("Filter option", null), {}],
+  ];
+  document.getElementById("states").innerHTML = states.map(([name, n, o], i) =>
+    `<div class="state">${WKFilterNode(n, Object.assign({ uid: "st" + i }, o))}<p class="cap">${name}</p></div>`).join("") +
+    `<div class="state"><div class="wk-fnode wk-fnode--loading"><span class="wk-skel"></span><span class="wk-skel" style="width:166px"></span></div><p class="cap">Loading</p></div>`;
+  document.querySelectorAll("#states [data-mixed]").forEach(i => { i.indeterminate = true; });
+  document.querySelectorAll("#states input").forEach(i => i.addEventListener("click", e => e.preventDefault()));
+  document.querySelectorAll("#states .wk-fnode__chevron").forEach(b => { b.tabIndex = -1; });
+}
+</script>
+<script>
+{
+  const L = (label, count, extra) => Object.assign({ label, count }, extra || {});
+  const authors = ["A. de Vries", "B. Jansen", "C. Bakker", "D. Visser", "E. Smit", "F. Meijer", "G. de Boer", "H. Mulder", "I. de Groot", "J. Bos", "J. Doe", "J. van Dijk", "J. Hendriks", "J. Kramer", "K. Dekker", "L. Brouwer", "M. van Leeuwen", "N. Peters", "O. Vermeulen", "P. van den Berg", "R. Willems", "S. Kok", "T. Jacobs", "U. de Haan", "V. Schouten", "W. van der Linden"]
+    .map((a, i) => ({ label: a, count: 12 + (i * 37) % 180 }));
+  const sort = { label: "Sorting by", value: "Relevancy", options: ["Relevancy", "Date, newest first", "Date, oldest first", "Title, A to Z"] };
+  const areaOfLaw = () => ({ title: "Area of law", type: "multi", limit: 5, items: [
+    L("Employment law", 1388, { children: [L("Dismissal", 520), L("Collective agreements", 402), L("Working conditions", 466)] }),
+    L("Tax law", 2140, { children: [L("Corporate income tax", 812), L("VAT", 655), L("Wage tax", 431)] }),
+    L("Corporate law", 990, { children: [L("Governance", 410), L("Mergers and acquisitions", 580)] }),
+    L("Privacy law", 744, { children: [L("GDPR", 610), L("Cookies and tracking", 134)] }),
+    L("Insolvency law", 402, { children: [L("Bankruptcy", 288), L("Restructuring", 114)] }),
+    L("Environmental law", 315, { children: [L("Permits", 201), L("Emissions", 114)] })] });
+  const docType = () => ({ title: "Document type", type: "single", limit: 5, items: [
+    L("Case law", 3920), L("Legislation", 1284), L("Commentary", 862), L("Articles", 611), L("Practice notes", 348), L("Forms and templates", 205), L("Books", 172), L("News", 96)] });
+
+  const panels = {
+    search: new WKFilterPanel(document.getElementById("panel-search"), { variant: "search", sort, sections: [
+      { kind: "set", cfg: areaOfLaw() },
+      { kind: "lookup", cfg: { title: "Author", items: authors } },
+      { kind: "date", cfg: { title: "Date", info: "Publication date of the document." } },
+      { kind: "set", cfg: docType() }] }),
+    related: new WKFilterPanel(document.getElementById("panel-related"), { variant: "related", sort, sections: [
+      { kind: "set", cfg: docType() },
+      { kind: "lookup", cfg: { title: "Author", items: authors } },
+      { kind: "date", cfg: { title: "Date", info: "Publication date of the document." } },
+      { kind: "set", cfg: Object.assign(areaOfLaw(), { collapsed: true }) }] }),
+  };
+  const base = { search: 1284, related: 48 };
+
+  function setup(key) {
+    const frame = document.getElementById("frame-" + key), p = panels[key];
+    const openBtn = frame.querySelector("[data-open]"), badge = openBtn.querySelector(".wk-fset__badge");
+    const applied = frame.querySelector(".mock__applied"), countEl = document.getElementById(key + "-count");
+    const overlay = document.createElement("div"); overlay.className = "wk-fpanel-overlay"; overlay.hidden = true;
+    frame.appendChild(overlay);
+    const st = { dev: "desktop", open: false, closed: false };
+    function apply() {
+      const desk = st.dev === "desktop";
+      frame.dataset.dev = st.dev;
+      p.setDrawer(!desk, st.dev === "mobile");
+      p.el.hidden = desk ? st.closed : !st.open;
+      overlay.hidden = desk || !st.open;
+      openBtn.hidden = desk && !p.el.hidden;
+      frame.querySelector(".mock").inert = !desk && st.open;
+    }
+    function open() {
+      if (st.dev === "desktop") st.closed = false; else st.open = true;
+      apply();
+      const f = p.el.querySelector("button:not([hidden]), select, input"); if (f) f.focus();
+    }
+    function close() {
+      if (st.dev === "desktop") st.closed = true; else st.open = false;
+      apply(); openBtn.focus();
+    }
+    openBtn.addEventListener("click", open);
+    overlay.addEventListener("click", close);
+    p.el.addEventListener("wk-panel-close", close);
+    p.el.addEventListener("keydown", e => { if (e.key === "Escape" && st.dev !== "desktop" && st.open && !document.querySelector(".wk-cal")) close(); });
+    p.el.addEventListener("wk-panel-change", e => {
+      const n = e.detail.count;
+      badge.hidden = !n; badge.textContent = n;
+      openBtn.setAttribute("aria-label", n ? `Filters, ${n} applied` : "Filters");
+      countEl.textContent = Math.max(3, Math.round(base[key] / (1 + 0.7 * n))).toLocaleString("en-US");
+      const parts = [];
+      p.filters.forEach(f => {
+        if (f.summary && f.summary()) parts.push("Date " + f.summary());
+        else if (f.count() && f.items) parts.push(f.items.filter(i => i.checked).map(i => i.label).join(", "));
+        else if (f.count() && f.cfg && f.cfg.items) parts.push(f.cfg.items.flatMap(function lv(x) { return x.children ? x.children.flatMap(lv) : [x]; }).filter(x => x.checked).map(x => x.label).join(", "));
+      });
+      applied.textContent = (parts.length ? "Filtered by " + parts.join("; ") + ". " : "") + "Sorted by " + (e.detail.sort || "Relevancy") + ".";
+    });
+    p.update();
+    return dev => { st.dev = dev; st.open = false; apply(); };
+  }
+  const setters = ["search", "related"].map(setup);
+
+  const devBtns = document.querySelectorAll("[data-dev]");
+  function setDev(dev) {
+    devBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.dev === dev));
+    setters.forEach(s => s(dev));
+  }
+  devBtns.forEach(b => b.addEventListener("click", () => setDev(b.dataset.dev)));
+  setDev(window.innerWidth < 700 ? "mobile" : window.innerWidth < 1100 ? "tablet" : "desktop");
+}
+</script>
+</body>
+</html>

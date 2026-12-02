@@ -1,0 +1,163 @@
+/*
+ * Basic filters — filter node + filter set
+ * Source: Figma "LR VisionApp Component Library" › Filter › Basic Filters (node 9620:46517)
+ *   Filter Node (143:4608): Default, Hover, Focus, Active, Active Child, Disabled,
+ *                           Disabled Checked, Disabled HalfChecked, Loading
+ *   Filter set (143:7892):  Single Level, Multi Level (2nd/3rd level), Stacked filter,
+ *                           Collapsed, Loading
+ *   base. filter set header (8801:131024): Search within, Show info icon, Filters counter
+ * Same token naming as chrome.css (Chrome preview); values are the cg3 variables from Figma.
+ */
+
+:root {
+  --wk-font: "Fira Sans", system-ui, sans-serif;
+  --wk-color-text: #353535;            /* cg3/color/gray/625 */
+  --wk-color-text-placeholder: #474747;/* cg3/color/gray/500 */
+  --wk-color-input-border: #757575;    /* cg3/color/gray/375 */
+  --wk-color-border: #dadada;          /* cg3/color/gray/100 */
+  --wk-color-surface: #ffffff;         /* cg3/color/monochrome/white */
+  --wk-color-hover: #e6f2f9;           /* cg3/color/blue/50 */
+  --wk-color-link: #005b92;            /* cg3/color/blue/625 */
+  --wk-color-tag: #ededed;
+  --wk-color-alert: #e5202e;
+  --wk-color-disabled: #bfbfbf;
+  --wk-color-focus-ring: #000000;      /* cg3/color/monochrome/black */
+  --wk-skeleton: linear-gradient(90deg, #ededed 3%, #dadada 55%, #ededed 100%);
+  --wk-filter-w: 220px;
+}
+
+.wk-fset, .wk-fset *, .wk-fnode, .wk-fnode * { box-sizing: border-box; }
+.wk-fset [hidden] { display: none !important; }
+:where(.wk-fset, .wk-fnode) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+.wk-fset img, .wk-fnode img { display: block; }
+
+/* ---------- Filter set ---------- */
+.wk-fset {
+  width: var(--wk-filter-w);
+  display: flex; flex-direction: column; gap: 8px;
+  font-family: var(--wk-font);
+  color: var(--wk-color-text);
+  background: var(--wk-color-surface);
+}
+.wk-fset__header { display: flex; flex-direction: column; gap: 8px; }
+.wk-fset__title-row { display: flex; align-items: center; gap: 8px; height: 20px; }
+.wk-fset__title-holder { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.wk-fset__title {
+  margin: 0;
+  font-size: 12px; line-height: 16px; font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.wk-fset__toggle { width: 12px; height: 12px; flex: none; display: grid; place-items: center; }
+.wk-fset__toggle img { transition: transform .15s; }
+.wk-fset__badge {
+  flex: none; height: 16px; min-width: 16px; padding: 0 5px;
+  border-radius: 8px; background: var(--wk-color-alert); color: #fff;
+  font-size: 11px; line-height: 16px; font-weight: 500; text-align: center;
+}
+
+/* Collapsed (Type=Collapsed): header only, 6px padding, bottom rule */
+.wk-fset.is-collapsed { padding: 6px 0; border-bottom: 1px solid var(--wk-color-border); }
+.wk-fset.is-collapsed .wk-fset__search,
+.wk-fset.is-collapsed .wk-fset__body { display: none; }
+.wk-fset.is-collapsed .wk-fset__toggle img { transform: rotate(180deg); }
+
+/* .base info icon — 24px, hover blue/50, focus 2px black */
+.wk-info-btn { width: 24px; height: 24px; flex: none; display: grid; place-items: center; }
+.wk-info-btn:hover { background: var(--wk-color-hover); }
+
+/* Search/Default — Secondary, Small */
+.wk-fset__search { position: relative; height: 32px; background: var(--wk-color-surface); box-shadow: inset 0 -1px 0 var(--wk-color-input-border); }
+.wk-fset__search:hover, .wk-fset__search:focus-within { box-shadow: inset 0 -2px 0 var(--wk-color-input-border); }
+.wk-fset__search input {
+  width: 100%; height: 32px; border: 0; padding: 7px 32px 7px 0; margin: 0;
+  font: 400 14px/18px var(--wk-font); color: var(--wk-color-text); background: transparent;
+}
+.wk-fset__search input::placeholder { font-weight: 300; color: var(--wk-color-text-placeholder); opacity: 1; }
+.wk-fset__search input:focus { outline: none; }
+.wk-fset__search input::-webkit-search-cancel-button { display: none; }
+.wk-fset__search img { position: absolute; right: 8px; top: 8px; pointer-events: none; }
+
+.wk-fset__body { display: flex; flex-direction: column; gap: 8px; }
+.wk-fset__nodes { display: flex; flex-direction: column; }
+.wk-fset__empty { margin: 0; padding: 8px 0; font-size: 14px; line-height: 18px; color: var(--wk-color-text-placeholder); }
+
+/* Text/Default button — Small, icon after */
+.wk-link-btn {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 16px 7px 0;
+  font-size: 14px; line-height: 18px; color: var(--wk-color-link);
+}
+.wk-link-btn:hover span { text-decoration: underline; }
+.wk-link-btn[aria-expanded="true"] img { transform: rotate(180deg); }
+
+/* ---------- Filter node ---------- */
+.wk-fnode { display: flex; align-items: flex-start; gap: 4px; min-height: 34px; background: var(--wk-color-surface); }
+.wk-fnode__actions { flex: none; display: flex; align-items: center; gap: 4px; padding: 9px 0; }
+.wk-fnode__chevron, .wk-fnode__spacer { width: 16px; height: 16px; flex: none; display: grid; place-items: center; }
+.wk-fnode__chevron img { transition: transform .15s; }
+.wk-fnode__chevron[aria-expanded="true"] img { transform: rotate(90deg); }
+.wk-fnode__label {
+  flex: 1; min-width: 0;
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 2px 8px 4px;
+  font-size: 14px; line-height: 18px; font-weight: 400;
+  cursor: pointer;
+}
+.wk-fnode__label:hover, .wk-fnode.is-hover .wk-fnode__label { background: var(--wk-color-hover); }
+.wk-fnode__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.wk-tag {
+  flex: none; height: 16px; padding: 0 8px; border-radius: 8px;
+  background: var(--wk-color-tag); color: #000;
+  font-size: 11px; line-height: 16px; font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.wk-fnode.is-disabled .wk-fnode__label { cursor: default; background: none; }
+.wk-fnode.is-disabled .wk-fnode__text,
+.wk-fnode.is-disabled .wk-tag { opacity: .5; }
+
+/* Nested levels: 8px inset, 1px gray/100 rule, 36px indent */
+.wk-fnode__group { margin-left: 8px; padding-left: 36px; border-left: 1px solid var(--wk-color-border); }
+.wk-fnode__group--stacked { padding-left: 32px; }
+
+/* Stacked filter — "Level back" rows */
+.wk-fnode--back {
+  width: 100%; min-height: 34px; padding: 8px 0;
+  display: flex; align-items: center; gap: 8px; text-align: left;
+  font-size: 14px; line-height: 18px; color: var(--wk-color-link);
+}
+.wk-fnode--back:hover span { text-decoration: underline; }
+
+/* Checkbox (16px) */
+.wk-checkbox, .wk-radio {
+  appearance: none; -webkit-appearance: none;
+  width: 16px; height: 16px; margin: 0; flex: none;
+  background: var(--wk-color-surface) center / 16px 16px no-repeat;
+  box-shadow: inset 0 0 0 1px var(--wk-color-input-border);
+  cursor: pointer;
+}
+.wk-checkbox:checked { background-color: var(--wk-color-link); background-image: url(assets/check-white.svg); box-shadow: none; }
+.wk-checkbox:indeterminate { background-color: var(--wk-color-link); background-image: url(assets/dash-white.svg); box-shadow: none; }
+.wk-checkbox:disabled { cursor: default; background-color: var(--wk-color-surface); box-shadow: inset 0 0 0 1px var(--wk-color-disabled); }
+.wk-checkbox:disabled:checked { background-image: url(assets/check-disabled.svg); }
+.wk-checkbox:disabled:indeterminate { background-image: url(assets/dash-disabled.svg); }
+
+/* Radio (xs, 16px) */
+.wk-radio { border-radius: 50%; }
+.wk-radio:hover { box-shadow: inset 0 0 0 2px var(--wk-color-input-border); }
+.wk-radio:checked { box-shadow: none; background: radial-gradient(circle, #fff 0 2px, var(--wk-color-link) 2.5px); }
+.wk-radio:disabled { cursor: default; box-shadow: inset 0 0 0 1px var(--wk-color-disabled); }
+
+/* Focus: 2px black, outside */
+.wk-fset :is(button, input[type=checkbox], input[type=radio]):focus-visible,
+.wk-fnode :is(button, input):focus-visible,
+.wk-fnode .is-focus { outline: 2px solid var(--wk-color-focus-ring); outline-offset: 0; }
+
+/* ---------- Loading ---------- */
+.wk-skel { display: block; background: var(--wk-skeleton); background-size: 200% 100%; animation: wk-shimmer 1.4s linear infinite; }
+@keyframes wk-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .wk-skel { animation: none; } }
+.wk-fnode--loading { align-items: center; gap: 8px; height: 32px; }
+.wk-fnode--loading .wk-skel:first-child { width: 16px; height: 16px; }
+.wk-fnode--loading .wk-skel:last-child { width: 99px; height: 16px; }
