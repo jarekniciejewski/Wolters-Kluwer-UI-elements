@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basic text elements – Wolters Kluwer UI elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="basic-text-elements.css">
+  <style>
+    body { margin: 0; background: #ffffff; font-family: "Fira Sans", system-ui, sans-serif; color: #353535; }
+    .demo { max-width: 1352px; margin: 0 auto; padding: 32px 16px 64px; }
+    .demo h1 { margin: 0 0 4px; font-size: 24px; line-height: 30px; font-weight: 500; }
+    .demo > p { margin: 0 0 40px; font-size: 14px; color: #757575; max-width: 72ch; }
+    .demo-section { padding: 40px 0; border-top: 1px solid #dadada; }
+    .demo-section > h2 { margin: 0 0 4px; font-size: 20px; line-height: 26px; font-weight: 500; color: #232323; }
+    .demo-section > p { margin: 0 0 24px; font-size: 14px; color: #757575; max-width: 72ch; }
+    .demo-label { margin: 0 0 12px; font-size: 14px; color: #757575; }
+    .demo-stack { display: flex; flex-direction: column; gap: 48px; }
+    .demo-doc { max-width: 880px; }
+    .print-bg { padding: 16px; background: #ededed; overflow-x: auto; }
+  </style>
+</head>
+<body>
+<main class="demo">
+  <h1>Basic text elements</h1>
+  <p>Reading view building blocks: the document body with its header, tabs, meta data, paragraphs, sections, lists and highlighted resources; the title page; simple and data tables; and the print preview. Text and table figures are the placeholders from Figma.</p>
+
+  <!-- =============================== Document body =============================== -->
+  <section class="demo-section">
+    <h2>Document body</h2>
+    <p>Tabs switch with a click or the arrow keys. "Show more" opens the full meta data, and each highlighted resource opens and closes.</p>
+
+<article class="wk-doc demo-doc">
+  <div class="wk-doc__nav">
+    <a class="wk-back" href="#"><img src="assets/arrow-left.svg" width="16" height="16" alt="">Back to search results</a>
+    <nav class="wk-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="#">Crumb</a></li>
+        <li><a href="#">Crumb</a></li>
+        <li><a href="#">Crumb</a></li>
+        <li><a href="#">Crumb</a></li>
+        <li><span aria-current="page">Crumb</span></li>
+      </ol>
+    </nav>
+  </div>
+
+  <div>
+    <header class="wk-doc-header">
+      <div class="wk-doc-header__meta">
+        <p class="wk-doc-header__source">Publication source</p>
+        <span class="wk-status">In force</span>
+      </div>
+      <h1 class="wk-doc-header__title">Title of document</h1>
+    </header>
+    <div class="wk-doc-tabs" role="tablist" aria-label="Document sections" style="margin-top: 8px">
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Tab label</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="true"><span class="wk-doc-tab__label">Document</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Tab label</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Tab label</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Tab label</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Tab label</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+      <button class="wk-doc-tab wk-doc-tab--more" type="button" aria-expanded="false">View all<img src="assets/chevron-down.svg" width="16" height="16" alt=""></button>
+    </div>
+  </div>
+
+  <div class="wk-doc__content">
+    <div class="wk-doc__info">
+      <div class="wk-meta">
+        <dl class="wk-meta__list" id="meta-1">
+          <div class="wk-meta__item"><dt>Source publication:</dt><dd>Meta data value</dd></div>
+          <div class="wk-meta__item"><dt>In force:</dt><dd>Meta data value</dd></div>
+          <div class="wk-meta__item wk-meta__item--extra"><dt>Source publication commencement:</dt><dd>Meta data value</dd></div>
+          <div class="wk-meta__item wk-meta__item--extra"><dt>Domain area(s):</dt><dd>Meta data value</dd></div>
+        </dl>
+        <button class="wk-meta__toggle" type="button" aria-expanded="false" aria-controls="meta-1">Show more</button>
+      </div>
+    </div>
+
+    <div class="wk-para">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce feugiat neque vel mi interdum eleifend. Cras mauris lorem, pellentesque ac pellentesque vel, posuere nec mauris. Etiam luctus felis nec tellus volutpat, id blandit diam aliquet. Ut tristique id purus id elementum. Donec dictum magna ac dolor finibus aliquam. In hac habitasse platea dictumst. Nullam luctus sem pellentesque tincidunt posuere. Sed dignissim, leo et porttitor tristique, nisi mauris finibus augue, sit amet feugiat enim metus a ipsum. Proin at libero turpis. Aenean vitae nisi sed sem hendrerit aliquet id vitae risus.</p>
+      <p>Donec cursus rhoncus dolor sit amet iaculis. Fusce vitae dignissim quam, in accumsan ex. Duis vulputate metus quis est scelerisque gravida. Cras nec dui id magna fermentum laoreet. Donec nec rutrum augue, eu tincidunt urna. Cras nulla tortor, ornare rhoncus ultricies et, efficitur sit amet lorem.</p>
+    </div>
+
+    <div class="wk-para wk-para--bold">
+      <p>Paragraph, Type=Bold. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
+    </div>
+
+    <div class="wk-sections">
+      <section class="wk-section">
+        <div class="wk-section__header">
+          <h2 class="wk-section__title">Law article section 1</h2>
+          <a class="wk-section__related" href="#">Show related content</a>
+        </div>
+        <div class="wk-para"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce feugiat neque vel mi interdum eleifend. Cras mauris lorem, pellentesque ac pellentesque vel, posuere nec mauris. Etiam luctus felis nec tellus volutpat, id blandit diam aliquet. Ut tristique id purus id elementum. Donec dictum magna ac dolor finibus aliquam. In hac habitasse platea dictumst.</p></div>
+      </section>
+      <section class="wk-section">
+        <div class="wk-section__header"><h2 class="wk-section__title">Law article section 2</h2></div>
+        <div class="wk-para"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce feugiat neque vel mi interdum eleifend. Cras mauris lorem, pellentesque ac pellentesque vel, posuere nec mauris. Etiam luctus felis nec tellus volutpat.</p></div>
+      </section>
+      <section class="wk-section">
+        <div class="wk-section__header"><h2 class="wk-section__title">Law article section 3</h2></div>
+        <ol class="wk-list">
+          <li><span class="wk-list__marker">1.</span>
+            <div class="wk-list__body">
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce feugiat neque vel mi interdum eleifend. Cras mauris lorem, pellentesque ac pellentesque vel, posuere nec mauris.</p>
+              <ol class="wk-list wk-list--nested">
+                <li><span class="wk-list__marker">a.</span><p>Sed dignissim, leo et porttitor tristique, nisi mauris finibus augue, sit amet feugiat enim metus a ipsum. Proin at libero turpis.</p></li>
+                <li><span class="wk-list__marker">b.</span><p>Nunc ullamcorper congue nibh, non dapibus elit eleifend et. Fusce semper tellus sodales, posuere nulla id, aliquet nibh.</p></li>
+                <li><span class="wk-list__marker">c.</span><p>Donec cursus rhoncus dolor sit amet iaculis. Fusce vitae dignissim quam, in accumsan ex.</p></li>
+              </ol>
+            </div>
+          </li>
+          <li><span class="wk-list__marker">2.</span><p>Pellentesque rhoncus consectetur nulla eget maximus. Quisque at vestibulum mauris, eget ullamcorper magna. Curabitur feugiat varius pharetra.</p></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="wk-resources">
+      <div class="wk-resource">
+        <button class="wk-resource__toggle" type="button" aria-expanded="false" aria-controls="res-1"><span class="wk-resource__title">Lorem ipsum dolor sit amet</span><img src="assets/chevron-down-dark.svg" width="16" height="16" alt=""></button>
+        <div class="wk-resource__panel" id="res-1" hidden>
+          <p>Apparently we had reached a great height in the atmosphere, for the sky was a dead black, and the stars had ceased to twinkle. By the same illusion which lifts the horizon of the sea to the level of the spectator on a hillside, the sable cloud beneath was dished out.</p>
+        </div>
+      </div>
+      <div class="wk-resource">
+        <button class="wk-resource__toggle" type="button" aria-expanded="false" aria-controls="res-2"><span class="wk-resource__title">Lorem ipsum dolor sit amet</span><img src="assets/chevron-down-dark.svg" width="16" height="16" alt=""></button>
+        <div class="wk-resource__panel" id="res-2" hidden>
+          <ul>
+            <li>Apparently we had <a href="#">reached</a> a great height in the atmosphere,</li>
+            <li>For the sky was a <a href="#">dead black</a>, and the stars had ceased to twinkle.</li>
+            <li>By the same illusion which lifts the horizon of <a href="#">the sea to the level of the spectator</a> on a hillside.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="wk-resource">
+        <button class="wk-resource__toggle" type="button" aria-expanded="true" aria-controls="res-3"><span class="wk-resource__title">Lorem ipsum dolor sit amet</span><img src="assets/chevron-down-dark.svg" width="16" height="16" alt=""></button>
+        <div class="wk-resource__panel" id="res-3">
+          <ul class="wk-files">
+            <li class="wk-file"><img src="assets/file-pdf.svg" width="16" height="16" alt="PDF"><div><a class="wk-file__name" href="#">Lorem_ipsum_dolor_sitamet_(Model-agreements).pdf</a><a class="wk-file__dl" href="#" aria-label="Download, 1,4 MB"><img src="assets/download-line.svg" width="16" height="16" alt="">(1,4 MB)</a></div></li>
+            <li class="wk-file"><img src="assets/file-pdf.svg" width="16" height="16" alt="PDF"><div><a class="wk-file__name" href="#">Lorem_ipsum_dolor_sit_amet,_consectetur-adipiscing_elit_sed-do_eiusmod-tempor_incididunt-ut-labore_et_dolore_magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.pdf</a></div></li>
+            <li class="wk-file"><img src="assets/file-pdf.svg" width="16" height="16" alt="PDF"><div><a class="wk-file__name" href="#">lorem_ipsum_dolor_sitamet_.pdf</a><a class="wk-file__dl" href="#" aria-label="Download, 1,4 MB"><img src="assets/download-line.svg" width="16" height="16" alt="">(1,4 MB)</a></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+  </section>
+
+  <!-- =============================== Title page =============================== -->
+  <section class="demo-section">
+    <h2>Title page</h2>
+    <p>Large title, tabs with counters and a one-line meta data bar.</p>
+
+<article class="wk-doc demo-doc" style="padding-top: 8px">
+  <nav class="wk-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="#">Crumb</a></li>
+      <li><a href="#">Crumb</a></li>
+      <li><a href="#">Crumb</a></li>
+      <li><a href="#">Crumb</a></li>
+      <li><span aria-current="page">Crumb</span></li>
+    </ol>
+  </nav>
+  <div>
+    <header class="wk-doc-header wk-doc-header--title-page">
+      <div class="wk-doc-header__meta">
+        <p class="wk-doc-header__source">Publication source</p>
+        <span class="wk-status">In force</span>
+      </div>
+      <h1 class="wk-doc-header__title">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h1>
+    </header>
+    <div class="wk-doc-tabs" role="tablist" aria-label="Title sections" style="margin-top: 8px">
+      <button class="wk-doc-tab" role="tab" aria-selected="true"><span class="wk-doc-tab__label">Overview</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Policies</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Commentary</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Literature</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Jurisprudence</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+      <button class="wk-doc-tab" role="tab" aria-selected="false" tabindex="-1"><span class="wk-doc-tab__label">Legislation</span><span class="wk-doc-tab__count" aria-label="9 items">9</span></button>
+    </div>
+  </div>
+  <div class="wk-meta">
+    <dl class="wk-meta__list">
+      <div class="wk-meta__item"><dt>In force:</dt><dd>21-02-2020 to 07-03-2024</dd></div>
+    </dl>
+  </div>
+</article>
+  </section>
+
+  <!-- =============================== Simple table =============================== -->
+  <section class="demo-section">
+    <h2>Simple table</h2>
+    <p>Display=Images and Display=List. Tables scroll sideways inside their own box on narrow screens.</p>
+    <div class="demo-stack">
+<figure class="wk-table-block">
+  <figcaption class="wk-table-block__title">Basic table with headline and pictures</figcaption>
+  <div class="wk-table-scroll">
+    <table class="wk-table wk-table--images">
+      <tbody>
+        <tr><td>Title</td><td class="wk-table__img"><img src="assets/image-placeholder.png" width="88" height="88" alt=""></td><td><span class="wk-table__desc-label">Description</span>Placeholder for copy lorem ipsum dolor sit...</td><td class="wk-table__code is-plain">Title</td></tr>
+        <tr><td>Title</td><td class="wk-table__img"><img src="assets/image-placeholder.png" width="88" height="88" alt=""></td><td><span class="wk-table__desc-label">Description</span>Einde maximumsnelheid</td><td class="wk-table__code is-plain">A2</td></tr>
+        <tr><td>Title</td><td class="wk-table__img"><img src="assets/image-placeholder.png" width="88" height="88" alt=""></td><td><span class="wk-table__desc-label">Description</span>Placeholder for copy lorem ipsum dolor sit...</td><td class="wk-table__code is-plain">A3</td></tr>
+        <tr><td>Title</td><td class="wk-table__img"><img src="assets/image-placeholder.png" width="88" height="88" alt=""></td><td><span class="wk-table__desc-label">Description</span>Einde maximumsnelheid</td><td class="wk-table__code is-plain">A4</td></tr>
+        <tr><td>Title</td><td class="wk-table__img"><img src="assets/image-placeholder.png" width="88" height="88" alt=""></td><td><span class="wk-table__desc-label">Description</span>Einde maximumsnelheid</td><td class="wk-table__code is-plain">A5</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<figure class="wk-table-block">
+  <figcaption class="wk-table-block__title">Basic table with listing elements</figcaption>
+  <div class="wk-table-scroll">
+    <table class="wk-table wk-table--list">
+      <tbody>
+        <tr><th scope="row" class="wk-table__key">A</th><td colspan="2" class="wk-table__child-title">Title</td></tr>
+        <tr><td class="wk-table__key"></td><td class="wk-table__num">I.</td><td class="wk-table__child-title">Title second level</td></tr>
+        <tr><td class="wk-table__key"></td><td class="wk-table__num">II.</td><td class="wk-table__child-title">Materiële vaste activa</td></tr>
+        <tr><td class="wk-table__key"></td><td class="wk-table__num">III.</td><td class="wk-table__child-title">Materiële vaste activa</td></tr>
+        <tr><th scope="row" class="wk-table__key">B</th><td colspan="2" class="wk-table__child-title">Vlottende activa</td></tr>
+        <tr><th scope="row" class="wk-table__key">C</th><td colspan="2" class="wk-table__child-title">Kortlopende schulden (ten hoogste 1 jaar) en overlopende passiva</td></tr>
+        <tr><th scope="row" class="wk-table__key">D</th><td colspan="2" class="wk-table__child-title">Uitkomst vlottende activa -/- kortlopende schulden</td></tr>
+        <tr><th scope="row" class="wk-table__key">E</th><td colspan="2" class="wk-table__child-title">Uitkomst activa -/- kortlopende schulden</td></tr>
+        <tr><th scope="row" class="wk-table__key">F</th><td colspan="2" class="wk-table__child-title">Langlopende schulden (met een resterende looptijd &gt; 1 jaar)</td></tr>
+        <tr><th scope="row" class="wk-table__key">G</th><td colspan="2" class="wk-table__child-title">Voorzieningen</td></tr>
+        <tr><th scope="row" class="wk-table__key">H</th><td colspan="2" class="wk-table__child-title">Eigen vermogen</td></tr>
+        <tr><td class="wk-table__key"></td><td class="wk-table__num">I.</td><td class="wk-table__child-title">Immateriële vaste activa</td></tr>
+        <tr><td class="wk-table__key"></td><td class="wk-table__num">II.</td><td class="wk-table__child-title">Overige reserves</td></tr>
+        <tr><td class="wk-table__key"></td><td class="wk-table__num">III.</td><td class="wk-table__child-title">Materiële vaste activa</td></tr>
+        <tr><td class="wk-table__key"></td><td class="wk-table__num">IV.</td><td class="wk-table__child-title">Onverdeelde winst</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+    </div>
+  </section>
+
+  <!-- =============================== Data table =============================== -->
+  <section class="demo-section">
+    <h2>Data table</h2>
+    <p>Display=#1 to #4. Figures align right; sum rows are medium weight with a dark rule above (and below, except in #4).</p>
+    <div class="demo-stack">
+<figure class="wk-table-block">
+  <figcaption class="wk-table-block__title">Basic table with sum row #1</figcaption>
+  <div class="wk-table-scroll">
+    <table class="wk-table">
+      <thead>
+        <tr><th scope="col">Title</th><th scope="col" class="is-num">Month<br>2014</th><th scope="col" class="is-num">Month<br>2014</th><th scope="col" class="is-num">Month<br>2014</th><th scope="col" class="is-num">Month<br>2014</th><th scope="col" class="is-num">Month<br>2014</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Title</th><td class="is-num">€ 25.243
+($ 33.614)</td><td class="is-num">€ 6.542</td><td class="is-num">€ -12.685
+($ -15.641)</td><td class="is-num">€ 12.995</td><td class="is-num">€ 580</td></tr>
+        <tr><th scope="row">888Poker</th><td class="is-num">-€ 22.333
+($ 33.614)</td><td class="is-num">€ 6.542</td><td class="is-num">€ -12.685
+($ -15.641)</td><td class="is-num">€ 12.995</td><td class="is-num">€ 580</td></tr>
+        <tr><th scope="row">William Hill</th><td class="is-num">€ 10.642</td><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">-</td></tr>
+        <tr><th scope="row">Betsafe</th><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">€ 1.905</td><td class="is-num">€ 5</td></tr>
+        <tr><th scope="row">Coral poker</th><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">€ 12.995</td><td class="is-num">€ 580</td></tr>
+        <tr><th scope="row">Bwin</th><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">-</td><td class="is-num">€ 880</td></tr>
+        <tr class="wk-table__sum"><th scope="row">Totaal resultaat binnen EU</th><td class="is-num">€ 33.662</td><td class="is-num">€ 33.662</td><td class="is-num">€ 33.662</td><td class="is-num">€ 33.662</td><td class="is-num">€ 33.662</td></tr>
+        <tr><th scope="row">Te verrekenen resultaat</th><td class="is-num">€ 0</td><td class="is-num">€ 0</td><td class="is-num">€ 0</td><td class="is-num">€ 0</td><td class="is-num">€ 880</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<figure class="wk-table-block">
+  <figcaption class="wk-table-block__title">Basic table with sum row #2</figcaption>
+  <div class="wk-table-scroll">
+    <table class="wk-table wk-table--roomy-head">
+      <thead>
+        <tr><th scope="col">Title</th><th scope="col" class="is-num">Title</th><th scope="col" class="is-num">Title</th><th scope="col" class="is-num">Title</th><th scope="col" class="is-num">Title</th><th scope="col" class="is-num">Title</th><th scope="col" class="is-num">Title</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">title</th><td class="is-num">€ 2.188</td><td class="is-num">4%</td><td class="is-num">€ 54.685</td><td class="is-num">€ 12.995</td><td class="is-num">€ 12.995</td><td class="is-num">€ 580</td></tr>
+        <tr><th scope="row">[002]</th><td class="is-num">€ 2.188</td><td class="is-num">4%</td><td class="is-num">€ 54.685</td><td class="is-num">€ 12.995</td><td class="is-num">€ 12.995</td><td class="is-num">€ 580</td></tr>
+        <tr><th scope="row">[003]</th><td class="is-num">€ 2.188</td><td class="is-num">4%</td><td class="is-num">€ 54.685</td><td class="is-num">€ 12.995</td><td class="is-num">€ 12.995</td><td class="is-num">€ 580</td></tr>
+        <tr><th scope="row">[004]</th><td class="is-num">€ 2.188</td><td class="is-num">4%</td><td class="is-num">€ 54.685</td><td class="is-num">€ 12.995</td><td class="is-num">€ 12.995</td><td class="is-num">€ 580</td></tr>
+        <tr><th scope="row">[005]</th><td class="is-num">€ 2.188</td><td class="is-num">4%</td><td class="is-num">€ 54.685</td><td class="is-num">€ 12.995</td><td class="is-num">€ 12.995</td><td class="is-num">€ 580</td></tr>
+        <tr class="wk-table__sum"><th scope="row" colspan="6" class="is-num">Total result</th><td class="is-num">€3.662</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<figure class="wk-table-block">
+  <figcaption class="wk-table-block__title">Basic table with sum row #3</figcaption>
+  <div class="wk-table-scroll">
+    <table class="wk-table wk-table--roomy-head">
+      <thead>
+        <tr><td style="padding-left: 32px"></td><th scope="col" class="is-num">Title<small>subtitle</small></th><th scope="col" class="is-num">Title<small>subtitle</small></th><th scope="col" class="is-num">Title<small>subtitle</small></th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Title</th><td class="is-num">€ 2.188</td><td class="is-num">€ 12.995</td><td class="is-num">€ 15.580</td></tr>
+        <tr><th scope="row">Af: Boekwaarde</th><td class="is-num">€ 2.188</td><td class="is-num">€ 12.995</td><td class="is-num">€ 15.580</td></tr>
+        <tr class="wk-table__sum"><th scope="row">Total result</th><td class="is-num">€3.662</td><td class="is-num">€3.662</td><td class="is-num">€3.662</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<figure class="wk-table-block">
+  <figcaption class="wk-table-block__title">Basic table with sum row #4</figcaption>
+  <div class="wk-table-scroll">
+    <table class="wk-table">
+      <tbody>
+        <tr><th scope="row">Title</th><td class="is-num is-plain">a</td></tr>
+        <tr><th scope="row">Gage in natura (en aanspraken)</th><td class="is-num is-plain">+ b</td></tr>
+        <tr class="wk-table__sum wk-table__sum--open"><th scope="row">Result</th><td class="is-num is-plain">a+b</td></tr>
+        <tr><th scope="row">Kostenvergoedingsbeschikking of kleinevergoedingsregeling</th><td class="is-num is-plain">c</td></tr>
+        <tr class="wk-table__sum wk-table__sum--open"><th scope="row">Gage in natura (en aanspraken)</th><td class="is-num is-plain">x a + b - c</td></tr>
+        <tr><th scope="row">Gage voor de berekening van loonbelasting</th><td class="is-num is-plain">c</td></tr>
+        <tr><th scope="row">Loonbelasting</th><td class="is-num is-plain">c</td></tr>
+        <tr><th scope="row">Verhaal van maximaal 50% van de premiedelen WGA-vast en WGA-flex (facultatief)</th><td class="is-num is-plain">c</td></tr>
+        <tr class="wk-table__sum wk-table__sum--open"><th scope="row">Netto uitbetaalde gage</th><td class="is-num is-plain">x a + b - c</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+    </div>
+  </section>
+
+  <!-- =============================== Print preview =============================== -->
+  <section class="demo-section">
+    <h2>Print preview</h2>
+    <p>First and second page of a printed document at A4 (595 × 842). The pages keep their size and scroll sideways on narrow screens.</p>
+<div class="print-bg">
+<div class="wk-print">
+  <!-- Type=First page -->
+  <article class="wk-print__page" aria-label="Print preview, page 1">
+    <header class="wk-print__header">
+      <div class="wk-print__product"><img src="assets/logo-wheel-small.svg" width="24" height="24" alt="">InView Tax</div>
+      <div class="wk-print__created">Created: 14-08-2023 at 11:05</div>
+    </header>
+    <div class="wk-print__body">
+      <div class="wk-print__doc-head">
+        <p class="wk-print__source">Document source</p>
+        <h1 class="wk-print__title">Document title</h1>
+      </div>
+      <dl class="wk-print__meta">
+        <div><dt>Source publication:</dt><dd>Meta data value</dd></div>
+        <div><dt>In forced:</dt><dd>Meta data value</dd></div>
+        <div><dt>Source publication commencement:</dt><dd>Meta data value</dd></div>
+        <div><dt>Domain area(s):</dt><dd>Meta data value</dd></div>
+      </dl>
+      <div class="wk-print__content">
+        <h2>Heading 1</h2>
+        <h3>Heading 2</h3>
+        <h4>Heading 3</h4>
+        <div class="wk-print__paras">
+          <div class="wk-print__p"><span class="wk-print__n">1.</span><div>Curabitur malesuada sapien sed pulvinar mattis. Vestibulum aliquet augue vitae accumsan laoreet. Curabitur ut nibh sem. Pellentesque hendrerit dui nec urna consectetur rhoncus. Morbi diam leo, lobortis ut nunc ut, suscipit tempor neque. Cras vulputate enim sed tempus hendrerit.</div></div>
+          <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">a.</span><div>tortor lorem, rutrum sed ullamcorper ut, congue id tellus. Donec imperdiet sapien eu odio imperdiet mattis. Sed sed consectetur urna. Nullam nisi purus, mollis nec posuere non, lobortis nec lorem. Phasellus pulvinar commodo arcu, quis molestie justo placerat a. Ut vestibulum mollis neque, in varius neque hendrerit eget. Quisque cursus volutpat enim. Sed vitae odio orci.</div></div>
+          <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">b.</span><div>morbi diam leo, lobortis ut nunc ut, suscipit tempor neque. Cras vulputate enim sed tempus hendrerit. Donec felis erat, vulputate sed scelerisque sed, mollis ac nisi. Nunc lobortis, libero quis facilisis laoreet, odio urna.</div></div>
+          <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">c.</span><div>Fusce accumsan orci a eros sollicitudin auctor nec non neque. Quisque ultricies varius odio vel varius. Vestibulum quis dictum risus. Praesent dignissim efficitur ligula, sed varius ipsum accumsan nec. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Etiam scelerisque, justo sed vulputate fermentum, quam leo venenatis lacus, eget consequat magna sem sed sem. Suspendisse a enim elementum, commodo ante in, bibendum ex. Nam dapibus rhoncus lorem ut scelerisque. Pellentesque urna mauris, elementum eget pretium id, gravida at nunc. Ut tempus tortor lacus, ut condimentum dui ultricies vitae. Suspendisse ornare sit amet arcu nec blandit. Sed porta risus eu lectus accumsan tincidunt. Vivamus ac aliquam purus, id faucibus risus. Phasellus tincidunt, quam id congue faucibus, magna lectus volutpat augue, in fringilla turpis est eu metus. Integer luctus, arcu vitae condimentum interdum, odio ante maximus ipsum, sed mattis magna ante in lorem.</div></div>
+        </div>
+      </div>
+    </div>
+    <footer class="wk-print__footer">
+      <p class="wk-print__link">Document link: <a href="#">https://inview.nl/document/id6d63763959d44980b095a1937c1f7a00</a><br>© 2023 Wolters Kluwer [Country]</p>
+      <p class="wk-print__pageno">Page 1/23</p>
+    </footer>
+  </article>
+
+  <!-- Type=Second page -->
+  <article class="wk-print__page" aria-label="Print preview, page 2">
+    <div class="wk-print__body">
+      <div class="wk-print__paras" style="padding-top: 0">
+        <div class="wk-print__p"><span class="wk-print__n">2.</span><div>Pellentesque urna mauris, elementum eget pretium id, gravida at nunc.</div></div>
+        <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">a.</span><div>Fusce accumsan orci a eros sollicitudin auctor nec non neque. Quisque ultricies varius odio vel varius. <b>Vestibulum quis dictum risus.</b> Praesent dignissim efficitur ligula.</div></div>
+        <div class="wk-print__p"><span class="wk-print__n">3.</span><div>Curabitur malesuada sapien sed pulvinar mattis. Vestibulum aliquet augue vitae accumsan laoreet. Curabitur ut nibh sem. Pellentesque hendrerit dui nec urna consectetur rhoncus. <a href="#">Morbi diam leo, lobortis ut nunc ut</a>, suscipit tempor neque. Cras vulputate enim sed tempus hendrerit. Donec felis erat, vulputate sed scelerisque sed, mollis ac nisi.</div></div>
+        <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">a.</span><div>Vestibulum sit amet convallis erat. Mauris in ante <a href="#">vitae nibh</a> porta tempus.</div></div>
+        <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">b.</span><div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce feugiat neque vel mi interdum eleifend. Cras mauris lorem, pellentesque ac pellentesque vel.</div></div>
+        <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">c.</span><blockquote class="wk-print__quote">Vestibulum sit amet convallis erat. Mauris in ante vitae nibh porta tempus. Nulla facilisi. Curabitur ut nibh sem. Pellentesque hendrerit dui nec urna consectetur rhoncus. Morbi diam leo, lobortis ut nunc ut.</blockquote></div>
+        <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">d.</span><blockquote class="wk-print__quote">Morbi tortor lorem, rutrum sed ullamcorper ut, congue id tellus. Donec imperdiet sapien eu odio imperdiet mattis. Sed sed consectetur urna. Nullam nisi purus, mollis nec posuere non.</blockquote></div>
+        <div class="wk-print__p"><span class="wk-print__n">4.</span><div>Fusce accumsan orci a eros sollicitudin auctor nec non neque.</div></div>
+        <div class="wk-print__p wk-print__p--sub"><span class="wk-print__n">a.</span><div class="wk-print__emph">Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Etiam scelerisque, justo sed vulputate fermentum.</div></div>
+        <div class="wk-print__p"><span class="wk-print__n">5.</span><div>Pellentesque urna mauris, elementum eget pretium id, gravida at nunc.</div></div>
+      </div>
+      <section class="wk-print__notes" aria-label="Footnotes">
+        <h3>Footnotes</h3>
+        <ol>
+          <li><span>[1]</span><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce feugiat neque vel mi interdum eleifend. Cras mauris lorem, pellentesque ac pellentesque vel, posuere nec mauris.</span></li>
+          <li><span>[2]</span><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam luctus felis nec tellus volutpat, id blandit diam aliquet. Ut tristique id purus id elementum.</span></li>
+          <li><span>[3]</span><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span></li>
+        </ol>
+      </section>
+    </div>
+    <footer class="wk-print__footer">
+      <p class="wk-print__link">Document link: <a href="#">https://inview.nl/document/id6d63763959d44980b095a1937c1f7a00</a><br>© 2023 Wolters Kluwer [Country]</p>
+      <p class="wk-print__pageno">Page 2/23</p>
+    </footer>
+  </article>
+</div>
+</div>
+  </section>
+</main>
+<script src="basic-text-elements.js"></script>
+</body>
+</html>
